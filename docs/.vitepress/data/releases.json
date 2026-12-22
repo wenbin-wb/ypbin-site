@@ -1,9 +1,9 @@
 {
-  "starter": "4.4.1",
+  "starter": "4.5.0",
   "starterStatus": "stable",
   "admin": "1.0.0-SNAPSHOT",
   "adminStatus": "development",
   "adminUi": "5.7.0",
   "adminUiStatus": "private",
-  "updatedAt": "2026-11-07"
+  "updatedAt": "2026-12-22"
 }
