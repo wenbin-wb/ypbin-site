@@ -183,7 +183,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.gateway.access-log.enabled` | `boolean` | true | 是否启用访问日志，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:46</span> |
 | `ypbin.gateway.access-log.order` | `integer` | LOWEST&#95;PRECEDENCE - 100 | 过滤器顺序（数值越小越先执行）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:49</span> |
 | `ypbin.gateway.auth.enabled` | `boolean` | false | 是否启用统一认证，默认关闭；需同时提供 GatewayAuthProvider Bean<br>可选值：—<br><strong>注意</strong>：— |
-| `ypbin.gateway.auth.exclude-paths` | `list<String>` | — | 可选值：—<br><strong>注意</strong>：如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。 |
+| `ypbin.gateway.auth.exclude-paths` | `list<String>` | <code class="cfg-value">/actuator/health / /actuator/health/&#42;&#42; / /actuator/info / /v3/api-docs/&#42;&#42; / /swagger-ui/&#42;&#42; / /swagger-ui.html</code> | 可选值：—<br><strong>注意</strong>：如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。 |
 | `ypbin.gateway.auth.trusted-source-header` | `string` | X-Gateway-Signed | 身份头签名标记的头名，需与下游 trusted-source-header 一致<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.gateway.auth.trusted-source-token` | `string` |  | 网关身份头签名标记值。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.gateway.cors.allow-credentials` | `boolean` | true | 是否允许携带凭证<br>可选值：—<br><strong>注意</strong>：— |
@@ -488,7 +488,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 |---|---|---|---|
 | `ypbin.log.access.enabled` | `boolean` | false | 是否启用全量访问日志切面，默认关闭（与 @Log 注解版互补，按需开启）<br>可选值：—<br><strong>注意</strong>：请求体、响应体和请求头可能包含凭据或个人信息，生产环境需掩码并控制留存。<br><span class="cfg-src">来源：AccessLogProperties.java:34</span> |
 | `ypbin.log.access.exclude-path-patterns` | `list<String>` | — | 排除路径（静态资源、健康检查等）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:37</span> |
-| `ypbin.log.access.mask-headers` | `list<String>` | — | 敏感请求头关键字（头名小写包含即掩码值），默认掩码授权/会话相关头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:40</span> |
+| `ypbin.log.access.mask-headers` | `list<String>` | authorization / cookie / token / x-gateway-signed | 敏感请求头关键字（头名小写包含即掩码值），默认掩码授权/会话相关头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:40</span> |
 | `ypbin.log.async` | `boolean` | true | 是否异步持久化操作日志，默认开启。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:48</span> |
 | `ypbin.log.async-pool-size` | `integer` | 2 | 异步落库线程数，默认 2（日志落库是 IO 密集型，少量线程即可）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:51</span> |
 | `ypbin.log.async-queue-capacity` | `integer` | 1000 | 异步落库队列容量，默认 1000；队列满时回退到调用线程执行（不丢日志）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:54</span> |
@@ -586,7 +586,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.security.exclude-api-doc` | `boolean` | true | 检测到 SpringDoc 时是否自动放行 Swagger/文档相关路径。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SecurityProperties.java:68</span> |
 | `ypbin.security.excludes` | `list<String>` | — | 放行路径（无需登录即可访问），支持 Ant 风格<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SecurityProperties.java:65</span> |
 | `ypbin.security.identity.enabled` | `boolean` | false | 是否启用身份头模式（网关签发身份头、下游以身份头为登录态），默认关闭<br>可选值：—<br><strong>注意</strong>：仅当服务位于可信网关之后、且网关负责清洗外部 X-User-Id/X-Roles 等头并签发内部身份头时才可开启；服务可被外部直接访问时开启等于信任伪造身份。 / 开启后本服务不再依赖 Sa-Token 会话：token 活跃度冻结与自动续期不生效（token 生命周期由网关侧承担），@SaCheckSafe 等依赖会话的校验一律拒绝。<br><span class="cfg-src">来源：IdentityProperties.java:38</span> |
-| `ypbin.security.identity.trusted-source-header` | `string` | — | 身份头来源标记头名（由可信网关在清洗外部身份头后签发）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：IdentityProperties.java:46</span> |
+| `ypbin.security.identity.trusted-source-header` | `string` | X-Gateway-Signed | 身份头来源标记头名（由可信网关在清洗外部身份头后签发）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：IdentityProperties.java:46</span> |
 | `ypbin.security.identity.trusted-source-token` | `string` |  | 身份头来源标记期望值。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：IdentityProperties.java:54</span> |
 | `ypbin.security.includes` | `list<String>` | /&#42;&#42; | 拦截路径，默认拦截全部<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SecurityProperties.java:62</span> |
 | `ypbin.security.interceptor` | `boolean` | true | 是否执行全局「登录态」校验（StpUtil.checkLogin）。与 annotation-check 相互独立：本项只管登录态，方法级注解鉴权由 annotation-check 控制。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SecurityProperties.java:47</span> |
@@ -597,7 +597,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.security.internal-token.token` | `string` |  | 内部调用凭证（密钥，各服务共享同一值，部署时经环境变量注入，不落库）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：InternalTokenProperties.java:77</span> |
 | `ypbin.security.management.base-path` | `string` | /actuator | 管理端点基路径，需与 management.endpoints.web.base-path 一致（Spring Boot 默认 /actuator）。守卫只对该路径下的端点做权限校验。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ManagementEndpointProperties.java:52</span> |
 | `ypbin.security.management.guard-enabled` | `boolean` | false | 是否启用管理端点权限守卫，默认关闭（显式开启，避免破坏未配置宿主）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ManagementEndpointProperties.java:46</span> |
-| `ypbin.security.management.public-paths` | `list<String>` | — | 放行的公开端点（相对 #basePath 的路径，支持 Ant 风格），默认放行 health/info——这两个端点是有意公开的（可用性探针），不得误伤。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ManagementEndpointProperties.java:58</span> |
+| `ypbin.security.management.public-paths` | `list<String>` | /health / /info | 放行的公开端点（相对 #basePath 的路径，支持 Ant 风格），默认放行 health/info——这两个端点是有意公开的（可用性探针），不得误伤。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ManagementEndpointProperties.java:58</span> |
 | `ypbin.security.management.required-permission` | `string` |  | 访问其余管理端点所需的权限码（宿主权限体系中的码，经 PermissionProvider 校验）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ManagementEndpointProperties.java:65</span> |
 | `ypbin.security.password` | `passwordPolicy` | — | 密码安全策略；业务方提供 PasswordPolicyProvider 后可由配置中心/数据库接管<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：SecurityProperties.java:80</span> |
 | `ypbin.security.password.allow-contain-username` | `boolean` | false | 是否允许密码包含用户名（含反序）<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：PasswordPolicy.java:58</span> |
@@ -690,7 +690,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.storage.default-platform` | `string` | — | 默认存储平台标识<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:44</span> |
 | `ypbin.storage.enabled` | `boolean` | true | 是否启用存储模块，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:41</span> |
 | `ypbin.storage.local` | `list<StorageProperties$LocalConfig>` | — | 本地存储源列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:53</span> |
-| `ypbin.storage.max-file-size` | `long` | — | 单次上传默认最大字节数，默认 100MB；-1 表示不限制<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:50</span> |
+| `ypbin.storage.max-file-size` | `long` | 104857600 | 单次上传默认最大字节数，默认 100MB；-1 表示不限制<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:50</span> |
 | `ypbin.storage.oss` | `list<StorageProperties$OssConfig>` | — | S3 兼容对象存储源列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:56</span> |
 | `ypbin.storage.local[].platform` | `string` | — | 平台标识（唯一键）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:116</span> |
 | `ypbin.storage.local[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:119</span> |
