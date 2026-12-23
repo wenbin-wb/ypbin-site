@@ -81,3 +81,21 @@ String plain  = Sm2Utils.decrypt(cipher, kp.privateKey());
 String sign = Sm2Utils.sign("data", kp.privateKey());          // SM3withSM2 签名
 boolean ok  = Sm2Utils.verify("data", sign, kp.publicKey());   // 验签
 ```
+
+**轻量状态机 `StateMachine`（4.6.0）**：纯 Java、无 Spring 依赖的有限状态机原语：
+
+```java
+StateMachine<OrderState, OrderEvent> machine = StateMachine.<OrderState, OrderEvent>builder(OrderState.CREATED)
+    .from(OrderState.CREATED).on(OrderEvent.PAY).to(OrderState.PAID)
+    .action((from, event) -> { /* 转换动作：from 为原状态，event 为触发事件 */ })
+    .from(OrderState.PAID).on(OrderEvent.SHIP)
+    .guardedBy((from, event) -> hasStock())
+    .to(OrderState.SHIPPED)
+    .build();
+
+OrderState next = machine.fire(OrderEvent.PAY);
+```
+
+- 同一 `from + event` 可注册多条带 `guardedBy` 的转换，按注册顺序取第一条守卫通过的转换；不存在可用转换（包括全部守卫拒绝）时抛 `IllegalStateException`。
+- `builder()` 不带初始状态时取第一条转换的 `from`；`copy()` 返回从初始状态重新开始的独立副本。
+- 状态更新先于转换动作执行，动作中读取 `currentState()` 已是新状态；`fire()` 在实例锁内原子推进。

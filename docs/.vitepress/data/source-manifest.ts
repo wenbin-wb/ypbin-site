@@ -25,7 +25,7 @@ export const sourceManifest = {
   // 版本号统一取自 releases.json（发布流水线自动更新），避免与文档注入源两处漂移
   stableStarterVersion: releases.starter,
   roadmap: [
-    { id: 'starter', label: 'ypbin-starter', item: `v${releases.starter} 已发布：Jackson 3 全面对齐、Spring Boot 4.1 / Spring Framework 7 基线、脚手架工程化能力与租户 fail-closed 安全加固`, scope: '已发布' },
+    { id: 'starter', label: 'ypbin-starter', item: `v${releases.starter} 已发布：Jackson 3 全面对齐、Spring Boot 4.2 / Spring Framework 7 基线、脚手架工程化能力与租户 fail-closed 安全加固`, scope: '已发布' },
     { id: 'admin', label: 'ypbin-admin', item: '微服务 main 形态主线：服务短名路由、网关身份头签名、/internal/** 令牌守卫、.env 随机化一键部署', scope: releases.admin },
     { id: 'admin-ui', label: 'ypbin-admin-ui', item: `web-antd v${releases.adminUi}：文件下载/导入基础设施与状态过滤、权限码契约随 admin 演进`, scope: '私有工作区' }
   ] satisfies readonly RoadmapItem[],
@@ -36,7 +36,7 @@ export const sourceManifest = {
       description: '面向 Spring Boot 的系统级基础能力集合。',
       version: releases.starter,
       status: 'stable',
-      runtime: 'Java 21 · Spring Boot 4.1.1',
+      runtime: 'Java 21 · Spring Boot 4.2.1',
       scaleLabel: '41 模块 · 729 Java 源文件 · 1044 测试',
       facts: [`稳定版 v${releases.starter} 已发布`, '41 个 Maven 模块（39 常规 + 2 开发专用：架构约束测试与 JMH 性能基线）', 'Apache-2.0 开源协议']
     },

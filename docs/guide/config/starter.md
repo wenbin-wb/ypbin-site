@@ -5,7 +5,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 
 # Starter 配置参考
 
-本页由 starter 构建产物中的 configuration-metadata 生成，覆盖 **423** 个配置项，其中 `ypbin.*` 383 项、宿主标准配置 40 项。默认值以源码为准。表格支持左右滚动。
+本页由 starter 构建产物中的 configuration-metadata 生成，覆盖 **475** 个配置项，其中 `ypbin.*` 435 项、宿主标准配置 40 项。默认值以源码为准。表格支持左右滚动。
 
 ## ypbin-starter-ai
 
@@ -14,12 +14,13 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `ypbin.ai.chat.client-timeout` | `duration` | 60s | 动态构建 OpenAI 兼容客户端时的传输层超时（连接 + 读写），默认 60s<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:47</span> |
+| `ypbin.ai.chat.client-timeout` | `duration` | 60s | 动态构建 OpenAI 兼容客户端时的读写超时：约束「两次数据包之间」的最长等待，默认 60s。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:52</span> |
+| `ypbin.ai.chat.connect-timeout` | `duration` | 10s | 动态构建 OpenAI 兼容客户端时的连接超时，默认 10s（建连卡住时快速失败）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:55</span> |
 | `ypbin.ai.chat.default-system-prompt` | `string` | 你是一个专业的企业级 AI 助手，请用简洁清晰的中文回答问题。 | 默认系统提示词。使用 DeepSeek/GPT 等模型时作为 system 角色消息注入<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:38</span> |
 | `ypbin.ai.chat.enabled` | `boolean` | true | 是否启用对话能力，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:35</span> |
 | `ypbin.ai.chat.rag-enabled` | `boolean` | false | 是否在对话中启用 RAG 检索增强（需要同时配置 ypbin.ai.rag.enabled=true）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:41</span> |
 | `ypbin.ai.chat.stream-timeout-ms` | `long` | 0 | 流式响应超时（毫秒），0 表示不超时<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiChatProperties.java:44</span> |
-| `ypbin.ai.enabled` | `boolean` | true | 是否启用 AI 模块，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiProperties.java:32</span> |
+| `ypbin.ai.enabled` | `boolean` | true | 是否启用 AI 模块（伞开关，默认开启；关闭后 chat/rag/vector-store/memory/tool 全部不装配）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiProperties.java:40</span> |
 | `ypbin.ai.memory.type` | `aiMemoryProperties$Type` | in-memory | 记忆存储类型。 in-memory — 默认，重启后丢失，适合演示 jdbc — 持久化到 MySQL，需要 spring-ai-starter-model-chat-memory-repository-jdbc<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiMemoryProperties.java:38</span> |
 | `ypbin.ai.memory.window-size` | `integer` | 20 | 记忆窗口大小（每次请求携带的历史消息条数），默认 20<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiMemoryProperties.java:41</span> |
 | `ypbin.ai.rag.client-timeout` | `duration` | 60s | 动态构建 embedding 客户端时的传输层超时（连接 + 读写），默认 60s<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AiRagProperties.java:60</span> |
@@ -56,21 +57,21 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.api-doc.contact.email` | `string` |  | 邮箱<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.api-doc.contact.name` | `string` |  | 姓名<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.api-doc.contact.url` | `string` |  | 主页地址<br>可选值：—<br><strong>注意</strong>：— |
-| `ypbin.api-doc.default-group-enabled` | `boolean` | true | 是否创建默认 GroupedOpenApi<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:53</span> |
-| `ypbin.api-doc.description` | `string` |  | 文档描述<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:44</span> |
-| `ypbin.api-doc.disable-in-prod` | `boolean` | true | 生产环境是否关闭 SpringDoc 端点，默认关闭<br>可选值：—<br><strong>注意</strong>：生产环境应关闭或严格限制文档端点。<br><span class="cfg-src">来源：ApiDocProperties.java:38</span> |
+| `ypbin.api-doc.default-group-enabled` | `boolean` | true | 是否创建默认 GroupedOpenApi<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:58</span> |
+| `ypbin.api-doc.description` | `string` |  | 文档描述<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:49</span> |
+| `ypbin.api-doc.disable-in-prod` | `boolean` | true | 生产环境是否关闭 SpringDoc 端点， 默认 true（即生产环境默认关闭文档） 。<br>可选值：—<br><strong>注意</strong>：生产环境应关闭或严格限制文档端点。<br><span class="cfg-src">来源：ApiDocProperties.java:43</span> |
 | `ypbin.api-doc.enabled` | `boolean` | true | 是否启用 API 文档，默认开启<br>可选值：—<br><strong>注意</strong>：生产环境应关闭或严格限制文档端点。<br><span class="cfg-src">来源：ApiDocProperties.java:35</span> |
-| `ypbin.api-doc.group-name` | `string` | default | 默认分组名称<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:50</span> |
+| `ypbin.api-doc.group-name` | `string` | default | 默认分组名称<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:55</span> |
 | `ypbin.api-doc.license.name` | `string` |  | 协议名称<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.api-doc.license.url` | `string` |  | 协议地址<br>可选值：—<br><strong>注意</strong>：— |
-| `ypbin.api-doc.order-enabled` | `boolean` | true | 是否启用 @ApiOrder 排序<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:56</span> |
-| `ypbin.api-doc.packages-to-exclude` | `list<String>` | — | 排除包<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:68</span> |
-| `ypbin.api-doc.packages-to-scan` | `list<String>` | — | 扫描包<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:65</span> |
-| `ypbin.api-doc.paths-to-exclude` | `list<String>` | — | 排除路径<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:62</span> |
-| `ypbin.api-doc.paths-to-match` | `list<String>` | — | 扫描路径<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:59</span> |
-| `ypbin.api-doc.security-headers` | `list<String>` | — | 全局安全请求头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:71</span> |
-| `ypbin.api-doc.title` | `string` | API 文档 | 文档标题<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:41</span> |
-| `ypbin.api-doc.version` | `string` | 1.0.0 | 文档版本<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:47</span> |
+| `ypbin.api-doc.order-enabled` | `boolean` | true | 是否启用 @ApiOrder 排序<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:61</span> |
+| `ypbin.api-doc.packages-to-exclude` | `list<String>` | — | 排除包<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:73</span> |
+| `ypbin.api-doc.packages-to-scan` | `list<String>` | — | 扫描包<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:70</span> |
+| `ypbin.api-doc.paths-to-exclude` | `list<String>` | — | 排除路径<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:67</span> |
+| `ypbin.api-doc.paths-to-match` | `list<String>` | — | 扫描路径<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:64</span> |
+| `ypbin.api-doc.security-headers` | `list<String>` | — | 全局安全请求头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:76</span> |
+| `ypbin.api-doc.title` | `string` | API 文档 | 文档标题<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:46</span> |
+| `ypbin.api-doc.version` | `string` | 1.0.0 | 文档版本<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocProperties.java:52</span> |
 | `springdoc.api-docs.enabled` | `boolean` | true | SpringDoc OpenAPI JSON 端点开关；prod 且 disable-in-prod=true 时 starter 低优先级设为 false。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocDefaultsEnvironmentPostProcessor.java:54</span> |
 | `springdoc.swagger-ui.enabled` | `boolean` | true | SpringDoc Swagger UI 开关；prod 且 disable-in-prod=true 时 starter 低优先级设为 false。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiDocDefaultsEnvironmentPostProcessor.java:55</span> |
 
@@ -109,7 +110,9 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
+| `ypbin.cache.batch-delete.scan-count` | `integer` | — | 传递给 Redis SCAN 命令 COUNT 选项的步长，默认 {@value RedisUtils#DEFAULT&#95;SCAN&#95;COUNT}。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.cache.enabled` | `boolean` | true | 是否启用缓存自动配置（定制 RedisTemplate 与 CacheService）。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.cache.load-wait-timeout` | `duration` | 5s | 未抢到回源锁时的最长等待时间，默认 5 秒。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CacheProperties.java:44</span> |
 | `ypbin.cache.multi-level.enabled` | `boolean` | false | 是否启用多级缓存（L1 Caffeine 本地 + L2 Redis），需类路径存在 Caffeine。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MultiLevelCacheProperties.java:41</span> |
 | `ypbin.cache.multi-level.invalidation-broadcast` | `boolean` | true | 是否开启跨实例失效广播（多副本部署需开启）。<br>可选值：—<br><strong>注意</strong>：多副本部署应开启跨实例失效广播；强一致数据不应依赖本地 L1。<br><span class="cfg-src">来源：MultiLevelCacheProperties.java:50</span> |
 | `ypbin.cache.multi-level.invalidation-channel` | `string` | ypbin:cache:invalidation | 失效广播 Redis Pub/Sub 频道名。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MultiLevelCacheProperties.java:53</span> |
@@ -165,6 +168,8 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
+| `ypbin.gateway.access-log.enabled` | `boolean` | true | 是否启用访问日志，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:46</span> |
+| `ypbin.gateway.access-log.order` | `integer` | — | 过滤器顺序（数值越小越先执行）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:49</span> |
 | `ypbin.gateway.auth.enabled` | `boolean` | false | 是否启用统一认证，默认关闭；需同时提供 GatewayAuthProvider Bean<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.gateway.auth.exclude-paths` | `list<String>` | — | 可选值：—<br><strong>注意</strong>：如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。 |
 | `ypbin.gateway.auth.trusted-source-header` | `string` | X-Gateway-Signed | 身份头签名标记的头名，需与下游 trusted-source-header 一致<br>可选值：—<br><strong>注意</strong>：— |
@@ -178,21 +183,21 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.gateway.cors.max-age` | `long` | 3600 | 预检请求缓存时间（秒）<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.gateway.enabled` | `boolean` | true | 是否启用网关增强，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：GatewayProperties.java:34</span> |
 | `ypbin.gateway.header-sanitize.enabled` | `boolean` | true | 是否清洗客户端传入的身份类请求头，默认开启<br>可选值：—<br><strong>注意</strong>：— |
-| `ypbin.gateway.header-sanitize.headers` | `list<String>` | — | 客户端不可直接传入、需由可信网关签发的请求头<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.gateway.header-sanitize.headers` | `list<String>` | — | 客户端不可直接传入、需由可信网关签发/重写的请求头<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.gateway.internal-path-block.enabled` | `boolean` | true | 是否启用内部端点路径阻断，默认 true（安全默认：内部端点不应经网关对外暴露）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：InternalPathBlockProperties.java:85</span> |
 | `ypbin.gateway.internal-path-block.not-found-status` | `integer` | 404 | 命中时写回的 HTTP 状态码，默认 404（用 404 而非 403，避免暴露内部端点存在性）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：InternalPathBlockProperties.java:91</span> |
 | `ypbin.gateway.internal-path-block.path-patterns` | `list<String>` | — | 生效路径模式清单，默认任意层级前缀下的 /internal/&#42;&#42;（含顶层）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：InternalPathBlockProperties.java:88</span> |
-| `ypbin.gateway.rate-limit.default-qps` | `integer` | 10 | 默认 QPS 配额。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:66</span> |
-| `ypbin.gateway.rate-limit.default-quota` | `integer` | 100000 | 默认日配额（0 = 不限）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:69</span> |
+| `ypbin.gateway.rate-limit.default-qps` | `integer` | 10 | 每个窗口内的请求上限（0 = 不限）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:71</span> |
+| `ypbin.gateway.rate-limit.default-quota` | `integer` | 100000 | 默认日配额（0 = 不限）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:74</span> |
 | `ypbin.gateway.rate-limit.enabled` | `boolean` | false | 是否启用（默认关闭：新过滤器不得在业务方不知情时激活）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:42</span> |
 | `ypbin.gateway.rate-limit.key-attribute` | `string` | rate-limit.key | 维度键的 attribute 名（如 API Key 场景放 accessKeyId）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:48</span> |
-| `ypbin.gateway.rate-limit.order` | `integer` | — | 过滤器顺序（默认与既有鉴权链衔接：清洗 &lt; 签发 &lt; 鉴权 &lt; 限流）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:72</span> |
-| `ypbin.gateway.rate-limit.path-prefixes` | `list<String>` | — | 生效路径前缀（任一命中即限流；为空 = 全路径，危险，须显式配置）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:45</span> |
+| `ypbin.gateway.rate-limit.order` | `integer` | — | 过滤器顺序（默认与既有鉴权链衔接：清洗 &lt; 签发 &lt; 鉴权 &lt; 限流）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:77</span> |
+| `ypbin.gateway.rate-limit.path-prefixes` | `list<String>` | — | 生效路径前缀（任一命中即限流；为空 = 过滤器不生效，不碰 Redis）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:45</span> |
 | `ypbin.gateway.rate-limit.qps-attribute` | `string` | rate-limit.qps | QPS 配额的 attribute 名（缺席用默认）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:51</span> |
 | `ypbin.gateway.rate-limit.qps-key-prefix` | `string` | ypbin:ratelimit:qps: | QPS 计数 Redis key 前缀。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:57</span> |
 | `ypbin.gateway.rate-limit.quota-attribute` | `string` | rate-limit.quota | 日配额的 attribute 名（缺席用默认）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:54</span> |
 | `ypbin.gateway.rate-limit.quota-key-prefix` | `string` | ypbin:ratelimit:quota: | 日配额计数 Redis key 前缀。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:60</span> |
-| `ypbin.gateway.rate-limit.window-seconds` | `integer` | 1 | 限流窗口秒数。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:63</span> |
+| `ypbin.gateway.rate-limit.window-seconds` | `integer` | 1 | 限流窗口长度（秒），窗口按 epoch 整除对齐，最小 1。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:68</span> |
 | `ypbin.gateway.request-id-header` | `string` | X-Request-Id | 请求 ID 请求头名称<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：GatewayProperties.java:37</span> |
 | `ypbin.gateway.route.nacos.data-id` | `string` | gateway-routes.json | Nacos 配置 Data ID<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosRouteProperties.java:35</span> |
 | `ypbin.gateway.route.nacos.enabled` | `boolean` | false | 是否启用 Nacos 动态路由，默认关闭<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosRouteProperties.java:32</span> |
@@ -202,7 +207,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.gateway.swagger.enabled` | `boolean` | false | 是否启用 Swagger 聚合，默认关闭<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：GatewaySwaggerAggregationProperties.java:34</span> |
 | `ypbin.gateway.swagger.excluded-route-prefixes` | `list<String>` | — | 需要排除的路由 ID 前缀<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：GatewaySwaggerAggregationProperties.java:43</span> |
 | `ypbin.gateway.swagger.group-name` | `string` | default | 下游服务分组名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：GatewaySwaggerAggregationProperties.java:40</span> |
-| `spring.cloud.gateway.routes[]` | `list<RouteDefinition>` | — | 静态网关路由列表；starter 不预设业务路由。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2202</span> |
+| `spring.cloud.gateway.routes[]` | `list<RouteDefinition>` | — | 静态网关路由列表；starter 不预设业务路由。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2363</span> |
 
 </div>
 
@@ -258,8 +263,8 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `spring.profiles.active` | `string` | — | 显式激活的环境 profile。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosEnvironmentPostProcessor.java:50</span> |
 | `spring.profiles.default` | `string` | dev | 无 active profile 时的默认环境；可由 ypbin.cloud.nacos.default-profile 控制。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosEnvironmentPostProcessor.java:52</span> |
 | `spring.config.import` | `string` | 自动生成 optional:nacos:... | ConfigData 导入列表；宿主显式配置时优先。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosEnvironmentPostProcessor.java:46</span> |
-| `spring.cloud.nacos.discovery.server-addr` | `string` | — | Nacos 注册发现服务地址。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2109</span> |
-| `spring.cloud.nacos.config.server-addr` | `string` | — | Nacos 配置中心服务地址。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2109</span> |
+| `spring.cloud.nacos.discovery.server-addr` | `string` | — | Nacos 注册发现服务地址。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2270</span> |
+| `spring.cloud.nacos.config.server-addr` | `string` | — | Nacos 配置中心服务地址。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2270</span> |
 | `spring.cloud.nacos.config.import-check.enabled` | `boolean` | false | Nacos ConfigData import 检查开关。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosEnvironmentPostProcessor.java:54</span> |
 | `nacos.logging.default.config.enabled` | `boolean` | false | 是否启用 Nacos 默认日志配置。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosEnvironmentPostProcessor.java:70</span> |
 | `management.info.process.enabled` | `boolean` | true | 是否暴露 Actuator process info。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：NacosEnvironmentPostProcessor.java:72</span> |
@@ -280,9 +285,9 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.observability.enabled` | `boolean` | true | 是否启用可观测性（X-Request-Id 与 MDC 关联），默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ObservabilityProperties.java:32</span> |
 | `ypbin.observability.mdc-key` | `string` | requestId | 写入 MDC 的键名，日志 pattern 可引用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ObservabilityProperties.java:38</span> |
 | `ypbin.observability.request-id-header` | `string` | X-Request-Id | 请求 ID 请求头名称，与网关 RequestId 保持一致<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ObservabilityProperties.java:35</span> |
-| `logging.pattern.level` | `string` | — | 日志级别 pattern；可引用 MDC requestId。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2298</span> |
-| `management.tracing.sampling.probability` | `double` | — | 分布式追踪采样概率，范围 0.0 到 1.0。<br>可选值：0.0..1.0<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2298</span> |
-| `management.otlp.tracing.endpoint` | `string` | — | OTLP trace 上报端点。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2298</span> |
+| `logging.pattern.level` | `string` | — | 日志级别 pattern；可引用 MDC requestId。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2459</span> |
+| `management.tracing.sampling.probability` | `double` | — | 分布式追踪采样概率，范围 0.0 到 1.0。<br>可选值：0.0..1.0<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2459</span> |
+| `management.otlp.tracing.endpoint` | `string` | — | OTLP trace 上报端点。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2459</span> |
 
 </div>
 
@@ -296,8 +301,8 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 |---|---|---|---|
 | `ypbin.cloud.sentinel.block-message` | `string` | 请求过于频繁，请稍后重试 | 被限流时的提示信息<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SentinelProperties.java:35</span> |
 | `ypbin.cloud.sentinel.enabled` | `boolean` | true | 是否启用被限流/降级时的统一 R 响应，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SentinelProperties.java:32</span> |
-| `spring.cloud.sentinel.transport.dashboard` | `string` | — | Sentinel Dashboard 地址。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2352</span> |
-| `spring.cloud.sentinel.datasource.<name>.nacos.*` | `object` | — | Sentinel Nacos 规则源：server-addr、data-id、group-id、rule-type。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2352</span> |
+| `spring.cloud.sentinel.transport.dashboard` | `string` | — | Sentinel Dashboard 地址。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2513</span> |
+| `spring.cloud.sentinel.datasource.<name>.nacos.*` | `object` | — | Sentinel Nacos 规则源：server-addr、data-id、group-id、rule-type。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2513</span> |
 
 </div>
 
@@ -313,6 +318,28 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `management.endpoint.ypbin.cache.time-to-live` | `duration` | 0ms | Maximum time that a response can be cached.<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StarterDiagnosticEndpoint.java:</span> |
 | `ypbin.core.diagnostics.startup-summary-enabled` | `boolean` | true | 应用就绪时是否打印单行「已激活 starter 模块」自省清单。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StarterDiagnosticsProperties.java:38</span> |
 | `ypbin.resilience.enabled` | `boolean` | true | 条件开关：ypbin.resilience.enabled=true 时装配 ResilienceAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：与所有 Spring AOP 能力一致：同类内部自调用不经过代理，弹性注解不生效，须跨 Bean 调用。<br><span class="cfg-src">来源：ResilienceAutoConfiguration.java:46</span> |
+| `ypbin.security.blocklist.auto-ban.allow-non-public-ip` | `boolean` | false | 是否允许自动封禁非公网地址，默认 false。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.ban-seconds` | `integer` | 600 | 封禁时长秒数。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.enabled` | `boolean` | true | 是否启用自动封禁。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.max-violation-entries` | `integer` | 10000 | 内存存储的违规计数条目上限；超过后先清理过期项，仍满则本次不计数。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.path-prefixes` | `list<String>` | — | 非 429 状态码只在这些路径前缀上计数（默认登录类路径）。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.status-codes` | `list<Integer>` | — | 参与计数的响应状态码；默认仅真 429。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.threshold` | `integer` | 20 | 窗口内达到该次数即封禁。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.auto-ban.window-seconds` | `integer` | 60 | 计数窗口秒数。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.security.blocklist.enabled` | `boolean` | false | 是否启用访问黑名单。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:39</span> |
+| `ypbin.security.blocklist.exclude-ips` | `list<String>` | — | 放行 IP（精确 IP 或 CIDR）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:55</span> |
+| `ypbin.security.blocklist.exclude-paths` | `list<String>` | — | 放行路径（永不拦截），避免健康检查/错误页被误伤。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:45</span> |
+| `ypbin.security.blocklist.order` | `integer` | — | 过滤器顺序：早于 XSS（HIGHEST&#95;PRECEDENCE + 100），晚于可重复读包装。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:42</span> |
+| `ypbin.security.blocklist.response-message` | `string` | 访问已被限制 | 命中黑名单时的响应文案。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:70</span> |
+| `ypbin.security.blocklist.rules` | `list<BlocklistRule>` | — | 静态规则（也可由管理端下发；二者合并生效）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:64</span> |
+| `ypbin.security.blocklist.rules-cache-seconds` | `integer` | 5 | Servlet 与网关两侧共用的规则本地缓存秒数；管理端下发后最迟在该时间内生效。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:67</span> |
+| `ypbin.security.blocklist.rules[].enabled` | `boolean` | true | 是否启用；默认启用。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistRule.java:47</span> |
+| `ypbin.security.blocklist.rules[].expire-at` | `instant` | — | 到期时间；为空表示长期有效。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistRule.java:44</span> |
+| `ypbin.security.blocklist.rules[].id` | `string` | — | 规则标识；静态配置可为空，管理端下发时使用数据库主键。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistRule.java:34</span> |
+| `ypbin.security.blocklist.rules[].reason` | `string` | — | 命中原因，用于日志与后台展示。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistRule.java:51</span> |
+| `ypbin.security.blocklist.rules[].type` | `blocklistMatchType` | BlocklistMatchType.IP | 匹配维度。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistRule.java:37</span> |
+| `ypbin.security.blocklist.rules[].value` | `string` | "" | 匹配值；语义由 {@link #type} 决定。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistRule.java:40</span> |
+| `ypbin.security.blocklist.trusted-proxies` | `list<String>` | — | 可信代理（精确 IP 或 CIDR）；只有直连地址命中时才采信 X-Forwarded-For / X-Real-IP，取值口径为「从右往左跳过可信代理，取第一个不可信地址」。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：BlocklistProperties.java:61</span> |
 
 </div>
 
@@ -327,16 +354,20 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.data.base-enum.empty-scan-diagnostic` | `boolean` | true | 「零命中诊断」开关，默认开启。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.data.base-enum.enabled` | `boolean` | true | 是否启用「实现 BaseEnum 的枚举按 value 落库/回填」，默认开启。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.data.base-enum.scan-packages` | `set<String>` | — | 扫描 BaseEnum 枚举实现的根包，默认 cn.ypbin。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.data.block-attack.enabled` | `boolean` | true | 是否启用防全表更新/删除，默认开启<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.data.db-type` | `dbType` | mysql | 数据库类型，用于分页方言，默认 MySQL<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataProperties.java:39</span> |
 | `ypbin.data.enabled` | `boolean` | true | 是否启用数据增强，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataProperties.java:36</span> |
 | `ypbin.data.encrypt.key` | `string` | — | AES 密钥，长度需为 16/24/32 字节。配置后才装配默认字段加密器<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。 |
 | `ypbin.data.max-limit` | `long` | 500 | 单页最大条数限制，防止恶意超大分页，-1 表示不限制<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataProperties.java:42</span> |
+| `ypbin.data.optimistic-locker.enabled` | `boolean` | true | 是否启用乐观锁，默认开启<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.data.overflow` | `boolean` | false | 溢出总页数后是否进行处理（跳回首页）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataProperties.java:45</span> |
+| `ypbin.data.slow-sql.enabled` | `boolean` | true | 是否启用慢 SQL 审计，默认开启<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.data.slow-sql.threshold-ms` | `long` | 1000 | 阈值（毫秒），超阈值时记录 WARN，默认 1000ms<br>可选值：—<br><strong>注意</strong>：— |
 | `spring.datasource.url` | `string` | — | JDBC 数据源连接地址；数据模块执行数据库访问时由宿主配置。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：pom.xml:1</span> |
 | `spring.datasource.username` | `string` | — | JDBC 数据库用户名。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：pom.xml:1</span> |
 | `spring.datasource.password` | `string` | — | JDBC 数据库密码。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：pom.xml:1</span> |
 | `mybatis-plus.global-config.banner` | `boolean` | false | 是否打印 MyBatis-Plus banner；starter 低优先级关闭。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataDefaultsEnvironmentPostProcessor.java:47</span> |
-| `mybatis-plus.global-config.db-config.id-type` | `idType` | — | 宿主需要覆盖默认雪花 ID 策略时配置。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:158</span> |
+| `mybatis-plus.global-config.db-config.id-type` | `idType` | — | 宿主需要覆盖默认雪花 ID 策略时配置。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:215</span> |
 
 </div>
 
@@ -367,7 +398,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.i18n.enabled` | `boolean` | true | 是否启用国际化，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：I18nProperties.java:32</span> |
 | `ypbin.i18n.header-name` | `string` | Accept-Language | 从请求头取语言的头名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：I18nProperties.java:38</span> |
 | `ypbin.i18n.param-name` | `string` | lang | 从请求参数取语言的参数名（如 ?lang=en&#95;US）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：I18nProperties.java:35</span> |
-| `spring.messages.basename` | `string` | messages | 国际化资源 basename。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:1904</span> |
+| `spring.messages.basename` | `string` | messages | 国际化资源 basename。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:2059</span> |
 
 </div>
 
@@ -380,6 +411,8 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `ypbin.job.enabled` | `boolean` | true | 是否启用定时任务调度，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：JobProperties.java:32</span> |
+| `ypbin.job.executor.max-concurrency` | `integer` | 64 | 同时执行的任务数上限，默认 64<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.job.executor.queue-capacity` | `integer` | 256 | 等待执行的任务数上限，默认 256；超出即拒绝<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.job.pool-size` | `integer` | 4 | 调度线程池大小<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：JobProperties.java:35</span> |
 | `ypbin.job.thread-name-prefix` | `string` | ypbin-job- | 线程名前缀<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：JobProperties.java:38</span> |
 
@@ -444,6 +477,9 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.log.access.enabled` | `boolean` | false | 是否启用全量访问日志切面，默认关闭（与 @Log 注解版互补，按需开启）<br>可选值：—<br><strong>注意</strong>：请求体、响应体和请求头可能包含凭据或个人信息，生产环境需掩码并控制留存。<br><span class="cfg-src">来源：AccessLogProperties.java:34</span> |
 | `ypbin.log.access.exclude-path-patterns` | `list<String>` | — | 排除路径（静态资源、健康检查等）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:37</span> |
 | `ypbin.log.access.mask-headers` | `list<String>` | — | 敏感请求头关键字（头名小写包含即掩码值），默认掩码授权/会话相关头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：AccessLogProperties.java:40</span> |
+| `ypbin.log.async` | `boolean` | true | 是否异步持久化操作日志，默认开启。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:48</span> |
+| `ypbin.log.async-pool-size` | `integer` | 2 | 异步落库线程数，默认 2（日志落库是 IO 密集型，少量线程即可）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:51</span> |
+| `ypbin.log.async-queue-capacity` | `integer` | 1000 | 异步落库队列容量，默认 1000；队列满时回退到调用线程执行（不丢日志）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:54</span> |
 | `ypbin.log.enabled` | `boolean` | true | 是否启用操作日志，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：LogProperties.java:37</span> |
 | `ypbin.log.includes` | `set<Include>` | — | 全局默认采集项，为空时使用 Include#defaultIncludes()<br>可选值：—<br><strong>注意</strong>：请求体、响应体和请求头可能包含凭据或个人信息，生产环境需掩码并控制留存。<br><span class="cfg-src">来源：LogProperties.java:40</span> |
 
@@ -469,21 +505,24 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.mail.starttls-enabled` | `boolean` | false | 是否启用 STARTTLS<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MailConfig.java:75</span> |
 | `ypbin.mail.timeout` | `integer` | 10000 | 连接/读取超时（毫秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MailConfig.java:81</span> |
 | `ypbin.mail.username` | `string` | — | 账号<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MailConfig.java:55</span> |
-| `ypbin.mqtt.automatic-reconnect` | `boolean` | true | 是否自动重连<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:62</span> |
-| `ypbin.mqtt.clean-session` | `boolean` | true | 是否清除会话（false 时 broker 保留会话与离线消息，配合 QoS≥1 实现可靠投递）<br>可选值：—<br><strong>注意</strong>：可靠投递需结合 clean-session=false、QoS 1/2、持久化目录和 Broker 会话策略。<br><span class="cfg-src">来源：MqttProperties.java:56</span> |
+| `ypbin.mqtt.automatic-reconnect` | `boolean` | true | 是否自动重连<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:65</span> |
+| `ypbin.mqtt.clean-session` | `boolean` | true | 是否清除会话（false 时 broker 保留会话与离线消息，配合 QoS≥1 实现可靠投递）<br>可选值：—<br><strong>注意</strong>：可靠投递需结合 clean-session=false、QoS 1/2、持久化目录和 Broker 会话策略。<br><span class="cfg-src">来源：MqttProperties.java:59</span> |
 | `ypbin.mqtt.client-id` | `string` | — | 客户端 ID（为空则自动生成）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:41</span> |
 | `ypbin.mqtt.connection-timeout` | `integer` | 10 | 连接超时（秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:50</span> |
-| `ypbin.mqtt.default-qos` | `integer` | 1 | 默认发布 QoS（0/1/2）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:59</span> |
+| `ypbin.mqtt.default-qos` | `integer` | 1 | 默认发布 QoS（0/1/2）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:62</span> |
 | `ypbin.mqtt.enabled` | `boolean` | false | 是否启用 MQTT，默认关闭（需显式开启）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:35</span> |
-| `ypbin.mqtt.keep-alive-interval` | `integer` | 60 | 心跳间隔（秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:53</span> |
-| `ypbin.mqtt.max-inflight` | `integer` | 10 | 最大在途（未确认）消息数，QoS1/2 高吞吐时调大。注意不可设为 0（会阻塞所有 QoS≥1 发布）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:68</span> |
-| `ypbin.mqtt.max-reconnect-delay` | `integer` | 30000 | 自动重连的最大间隔（毫秒），指数退避的上限<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:65</span> |
+| `ypbin.mqtt.keep-alive-interval` | `integer` | 60 | 心跳间隔（秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:56</span> |
+| `ypbin.mqtt.max-inflight` | `integer` | 10 | 最大在途（未确认）消息数，QoS1/2 高吞吐时调大。注意不可设为 0（会阻塞所有 QoS≥1 发布）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:71</span> |
+| `ypbin.mqtt.max-reconnect-delay` | `integer` | 30000 | 自动重连的最大间隔（毫秒），指数退避的上限<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:68</span> |
 | `ypbin.mqtt.password` | `string` | — | 密码<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：MqttProperties.java:47</span> |
-| `ypbin.mqtt.persistence-dir` | `string` | — | 消息持久化目录。配置后用文件持久化（进程重启后 QoS1/2 未确认消息不丢）， 为空则用内存持久化（重启丢失）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:74</span> |
+| `ypbin.mqtt.persistence-dir` | `string` | — | 消息持久化目录。配置后用文件持久化（进程重启后 QoS1/2 未确认消息不丢）， 为空则用内存持久化（重启丢失）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:77</span> |
+| `ypbin.mqtt.time-to-wait` | `integer` | 30 | 连接/断开等待超时（秒），默认 30；Paho 默认 -1 会无限阻塞<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:53</span> |
 | `ypbin.mqtt.url` | `string` | — | Broker 地址，如 tcp&#58;//127.0.0.1:1883<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:38</span> |
 | `ypbin.mqtt.username` | `string` | — | 用户名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MqttProperties.java:44</span> |
 | `ypbin.sms.enabled` | `boolean` | true | 条件开关：ypbin.sms.enabled=true 时装配 SmsAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SmsAutoConfiguration.java:39</span> |
 | `ypbin.sse.enabled` | `boolean` | false | 是否启用 SSE 实时推送。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:35</span> |
+| `ypbin.sse.event-store.capacity-per-audience` | `integer` | 100 | 每个扇出目标（audience）保留的最近事件条数，超出即淘汰最旧一条。它同时决定『一次断线最多能补回多少条』与内存上限，调大前先估算 在线目标数 × 条数 × 单条载荷。<br>可选值：—<br><strong>注意</strong>：— |
+| `ypbin.sse.event-store.enabled` | `boolean` | true | 是否启用断线补推事件缓冲：开启后定向推送的事件会带上单调递增的事件 ID 并留在内存，客户端带 Last-Event-ID 重连时按 id 顺序补发积压事件。关闭即不做补推（断线期间的事件丢弃），实时推送行为不变。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.sse.fanout-channel` | `string` | ypbin:sse:fanout | 跨实例扇出的 Redis Pub/Sub 频道名。多个应用共用同一 Redis 实例时必须改成本应用专属频道名（建议含应用标识），否则会互相收到并不属于自己的扇出帧。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:77</span> |
 | `ypbin.sse.fanout-enabled` | `boolean` | true | 是否启用 Redis Pub/Sub 跨实例扇出（仅在类路径与容器都存在 StringRedisTemplate 时生效）。关闭即退化为纯单实例投递：连接注册表在内存，其它实例收不到本实例的推送。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:69</span> |
 | `ypbin.sse.heartbeat-interval-seconds` | `long` | 30 | 心跳间隔（秒），默认 30。定期向连接发送 : ping 注释帧，保活中间代理并尽早暴露死连接 （发送失败即回收）。0 表示关闭心跳。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:62</span> |
@@ -492,15 +531,15 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.sse.ticket-path` | `string` | /ypbin/sse/ticket | 一次性订阅票据签发端点路径（Header 令牌鉴权场景：先换票再用 ticket 订阅）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:44</span> |
 | `ypbin.sse.ticket-ttl-seconds` | `long` | 30 | 一次性订阅票据有效期（秒），换票后应尽快用于订阅<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:47</span> |
 | `ypbin.sse.timeout` | `long` | 0 | SSE 连接总超时（毫秒），默认 0 表示不设总超时，由心跳负责保活与死连接检测；配有限值作为安全网，到期由容器回收连接（客户端自动重连）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SseProperties.java:56</span> |
-| `ypbin.websocket.allowed-origin-patterns` | `string` | &#42; | 允许跨域的来源模式<br>可选值：—<br><strong>注意</strong>：默认 &#42; 适合开发，生产环境应收敛为可信域名。<br><span class="cfg-src">来源：WebSocketProperties.java:44</span> |
+| `ypbin.websocket.allowed-origin-patterns` | `string` |  | 允许跨域的来源模式（逗号分隔，支持 https&#58;//&#42;.example.com 这类通配）。<br>可选值：—<br><strong>注意</strong>：默认 &#42; 适合开发，生产环境应收敛为可信域名。<br><span class="cfg-src">来源：WebSocketProperties.java:50</span> |
 | `ypbin.websocket.application-prefix` | `string` | /app | 客户端订阅目的地前缀<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:38</span> |
 | `ypbin.websocket.broker-prefix` | `string` | /topic | 广播消息目的地前缀<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:41</span> |
 | `ypbin.websocket.enabled` | `boolean` | false | 是否启用 WebSocket，默认关闭（需显式开启）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:32</span> |
 | `ypbin.websocket.endpoint` | `string` | /ws | STOMP 端点路径<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:35</span> |
-| `ypbin.websocket.heartbeat-client` | `long` | 10000 | 期望客户端心跳间隔（毫秒），0 表示不要求<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:50</span> |
-| `ypbin.websocket.heartbeat-server` | `long` | 10000 | 服务端心跳发送间隔（毫秒），0 表示不发送。用于保活与探测半开连接<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:47</span> |
+| `ypbin.websocket.heartbeat-client` | `long` | 10000 | 期望客户端心跳间隔（毫秒），0 表示不要求<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:56</span> |
+| `ypbin.websocket.heartbeat-server` | `long` | 10000 | 服务端心跳发送间隔（毫秒），0 表示不发送。用于保活与探测半开连接<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebSocketProperties.java:53</span> |
 | `sms.is-print` | `boolean` | false | sms4j 是否仅打印短信而不真实发送；starter 默认关闭打印模式。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SmsDefaultsEnvironmentPostProcessor.java:47</span> |
-| `sms.blends.<config-id>.*` | `object` | — | sms4j 厂商配置：supplier、access-key-id、access-key-secret、signature、template-id 等。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:1602</span> |
+| `sms.blends.<config-id>.*` | `object` | — | sms4j 厂商配置：supplier、access-key-id、access-key-secret、signature、template-id 等。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:1757</span> |
 
 </div>
 
@@ -562,10 +601,10 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.security.password.require-lowercase` | `boolean` | false | 是否必须包含小写字母<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：PasswordPolicy.java:52</span> |
 | `ypbin.security.password.require-symbol` | `boolean` | false | 是否必须包含特殊字符<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：PasswordPolicy.java:55</span> |
 | `ypbin.security.password.require-uppercase` | `boolean` | false | 是否必须包含大写字母<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：PasswordPolicy.java:49</span> |
-| `ypbin.security.platform.enabled` | `boolean` | true | 条件开关：ypbin.security.platform.enabled=true 时装配 PlatformAccessAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：PlatformAccessAutoConfiguration.java:35</span> |
-| `sa-token.timeout` | `long` | 2592000 | Sa-Token 固定有效期秒数。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:410</span> |
-| `sa-token.active-timeout` | `long` | 1800 | Sa-Token 活跃超时秒数。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:410</span> |
-| `sa-token.auto-renew` | `boolean` | true | 是否自动续签活跃 Token。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:410</span> |
+| `ypbin.security.platform.enabled` | `boolean` | true | 条件开关：ypbin.security.platform.enabled=true 时装配 PlatformAccessAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：PlatformAccessAutoConfiguration.java:41</span> |
+| `sa-token.timeout` | `long` | 2592000 | Sa-Token 固定有效期秒数。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:467</span> |
+| `sa-token.active-timeout` | `long` | 1800 | Sa-Token 活跃超时秒数。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:467</span> |
+| `sa-token.auto-renew` | `boolean` | true | 是否自动续签活跃 Token。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:467</span> |
 
 </div>
 
@@ -592,25 +631,26 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `ypbin.sign.algorithm` | `signAlgorithm` | hmac-sha256 | 签名算法，默认 HMAC-SHA256<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:42</span> |
-| `ypbin.sign.apps` | `list<SignProperties$AppInfo>` | — | 应用列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:79</span> |
+| `ypbin.sign.apps` | `list<SignProperties$AppInfo>` | — | 应用列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:95</span> |
 | `ypbin.sign.enabled` | `boolean` | false | 是否启用签名校验<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:36</span> |
 | `ypbin.sign.mode` | `signProperties$Mode` | annotation | 校验模式：ANNOTATION（仅 @ApiSign 接口）或 GLOBAL（全局拦截，按 skip-path 排除）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:39</span> |
 | `ypbin.sign.replay-protect` | `boolean` | true | 是否启用 nonce 防重放<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:48</span> |
 | `ypbin.sign.sign-mode` | `signProperties$SignMode` | required | 签名校验模式：REQUIRED（默认，必须带齐四件套）或 OPTIONAL（灰度期，四件套全无则放行）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:69</span> |
-| `ypbin.sign.skip-param-names` | `list<String>` | — | 排除参与签名的参数名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:85</span> |
-| `ypbin.sign.skip-path` | `list<String>` | — | GLOBAL 模式下排除的路径（Ant 风格）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:82</span> |
+| `ypbin.sign.skip-param-names` | `list<String>` | — | 排除参与签名的参数名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:101</span> |
+| `ypbin.sign.skip-path` | `list<String>` | — | GLOBAL 模式下排除的路径（Ant 风格）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:98</span> |
 | `ypbin.sign.timeout` | `long` | 60 | 签名有效期（秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:45</span> |
-| `ypbin.sign.trust-forwarded-header` | `boolean` | false | 是否信任 X-Forwarded-For 头作为来源地址（IP 白名单用）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:76</span> |
-| `ypbin.sign.apps[].access-key` | `string` | — | Access Key（访问密钥，公开标识）<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：SignProperties.java:192</span> |
-| `ypbin.sign.apps[].secret-key` | `string` | — | Secret Key（私有密钥，参与签名，不下发）<br>可选值：—<br><strong>注意</strong>：必须保密，建议加密存储并支持轮换。 / 敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：SignProperties.java:194</span> |
-| `ypbin.sign.apps[].app-name` | `string` | — | 应用名称<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:196</span> |
-| `ypbin.sign.apps[].expire-time` | `localDateTime` | — | 失效时间，为空表示永不过期<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:198</span> |
-| `ypbin.sign.apps[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:200</span> |
-| `ypbin.sign.apps[].tenant-id` | `long` | — | 所属租户 ID（可选；为空表示不做租户校验）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:202</span> |
-| `ypbin.sign.apps[].scopes` | `list<String>` | new ArrayList&lt;&gt;() | 作用域集合（可选；为空表示不限制）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:204</span> |
-| `ypbin.sign.apps[].rate-limit-qps` | `integer` | — | 应用级 QPS 配额（空或 &lt;=0 表示不限）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:206</span> |
-| `ypbin.sign.apps[].daily-quota` | `integer` | — | 应用级日调用配额（空或 &lt;=0 表示不限）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:208</span> |
-| `ypbin.sign.apps[].ip-whitelist` | `string` | — | 来源 IP 白名单（CIDR 逗号分隔；空表示不限来源）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:210</span> |
+| `ypbin.sign.trust-forwarded-header` | `boolean` | false | 是否信任 X-Forwarded-For 头作为来源地址（IP 白名单用）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:83</span> |
+| `ypbin.sign.trusted-proxies` | `list<String>` | — | 可信代理网段（IP 或 CIDR），与 ypbin.security.blocklist.trusted-proxies 同一口径。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:92</span> |
+| `ypbin.sign.apps[].access-key` | `string` | — | Access Key（访问密钥，公开标识）<br>可选值：—<br><strong>注意</strong>：敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：SignProperties.java:216</span> |
+| `ypbin.sign.apps[].secret-key` | `string` | — | Secret Key（私有密钥，参与签名，不下发）<br>可选值：—<br><strong>注意</strong>：必须保密，建议加密存储并支持轮换。 / 敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：SignProperties.java:218</span> |
+| `ypbin.sign.apps[].app-name` | `string` | — | 应用名称<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:220</span> |
+| `ypbin.sign.apps[].expire-time` | `localDateTime` | — | 失效时间，为空表示永不过期<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:222</span> |
+| `ypbin.sign.apps[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:224</span> |
+| `ypbin.sign.apps[].tenant-id` | `long` | — | 所属租户 ID（可选；为空表示不做租户校验）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:226</span> |
+| `ypbin.sign.apps[].scopes` | `list<String>` | new ArrayList&lt;&gt;() | 作用域集合（可选；为空表示不限制）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:228</span> |
+| `ypbin.sign.apps[].rate-limit-qps` | `integer` | — | 应用级 QPS 配额（空或 &lt;=0 表示不限）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:230</span> |
+| `ypbin.sign.apps[].daily-quota` | `integer` | — | 应用级日调用配额（空或 &lt;=0 表示不限）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:232</span> |
+| `ypbin.sign.apps[].ip-whitelist` | `string` | — | 来源 IP 白名单（CIDR 逗号分隔；空表示不限来源）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SignProperties.java:234</span> |
 
 </div>
 
@@ -634,26 +674,32 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `ypbin.storage.default-platform` | `string` | — | 默认存储平台标识<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:43</span> |
-| `ypbin.storage.enabled` | `boolean` | true | 是否启用存储模块，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:40</span> |
-| `ypbin.storage.local` | `list<StorageProperties$LocalConfig>` | — | 本地存储源列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:49</span> |
-| `ypbin.storage.max-file-size` | `long` | — | 单次上传默认最大字节数，默认 100MB；-1 表示不限制<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:46</span> |
-| `ypbin.storage.oss` | `list<StorageProperties$OssConfig>` | — | S3 兼容对象存储源列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:52</span> |
-| `ypbin.storage.local[].platform` | `string` | — | 平台标识（唯一键）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:104</span> |
-| `ypbin.storage.local[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:107</span> |
-| `ypbin.storage.local[].base-path` | `string` | — | 存储根目录<br>可选值：—<br><strong>注意</strong>：目录需限制操作系统权限，避免暴露敏感文件。<br><span class="cfg-src">来源：StorageProperties.java:110</span> |
-| `ypbin.storage.local[].domain` | `string` | "" | 访问域名前缀（拼接生成 URL）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:113</span> |
-| `ypbin.storage.oss[].platform` | `string` | — | 平台标识（唯一键）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:160</span> |
-| `ypbin.storage.oss[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:163</span> |
-| `ypbin.storage.oss[].endpoint` | `string` | — | 服务端点<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:166</span> |
-| `ypbin.storage.oss[].region` | `string` | "us-east-1" | 区域<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:169</span> |
-| `ypbin.storage.oss[].access-key` | `string` | — | 访问密钥 ID<br>可选值：—<br><strong>注意</strong>：通过环境变量或密钥管理服务注入。 / 敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：StorageProperties.java:172</span> |
-| `ypbin.storage.oss[].secret-key` | `string` | — | 访问密钥<br>可选值：—<br><strong>注意</strong>：禁止写入仓库或日志。 / 敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：StorageProperties.java:175</span> |
-| `ypbin.storage.oss[].bucket` | `string` | — | 桶名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:178</span> |
-| `ypbin.storage.oss[].path-style-access` | `boolean` | true | 是否使用 path-style 访问（MinIO 等需开启）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:181</span> |
-| `ypbin.storage.oss[].domain` | `string` | "" | 访问域名前缀（自定义 CDN 域名，为空则由客户端生成）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:184</span> |
-| `spring.servlet.multipart.max-file-size` | `dataSize` | — | Servlet 单文件上传上限；应与 ypbin.storage.max-file-size 协同。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:806</span> |
-| `spring.servlet.multipart.max-request-size` | `dataSize` | — | Servlet 单请求 multipart 总大小上限。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:806</span> |
+| `ypbin.storage.auto-local-enabled` | `boolean` | true | 未配置任何本地/OSS 源时是否自动启用一个本地源；默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:47</span> |
+| `ypbin.storage.default-platform` | `string` | — | 默认存储平台标识<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:44</span> |
+| `ypbin.storage.enabled` | `boolean` | true | 是否启用存储模块，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:41</span> |
+| `ypbin.storage.local` | `list<StorageProperties$LocalConfig>` | — | 本地存储源列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:53</span> |
+| `ypbin.storage.max-file-size` | `long` | — | 单次上传默认最大字节数，默认 100MB；-1 表示不限制<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:50</span> |
+| `ypbin.storage.oss` | `list<StorageProperties$OssConfig>` | — | S3 兼容对象存储源列表<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:56</span> |
+| `ypbin.storage.local[].platform` | `string` | — | 平台标识（唯一键）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:116</span> |
+| `ypbin.storage.local[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:119</span> |
+| `ypbin.storage.local[].base-path` | `string` | — | 存储根目录<br>可选值：—<br><strong>注意</strong>：目录需限制操作系统权限，避免暴露敏感文件。<br><span class="cfg-src">来源：StorageProperties.java:122</span> |
+| `ypbin.storage.local[].domain` | `string` | "" | 访问域名前缀（拼接生成 URL）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:125</span> |
+| `ypbin.storage.local[].allowed-extensions` | `list<String>` | new ArrayList&lt;&gt;() | 允许上传的扩展名白名单（小写、不含点，如 {@code png}）。 &lt;p&gt;非空时&lt;b&gt;只放行&lt;/b&gt;列出的扩展名（白名单优先于黑名单，无扩展名的文件同样被拒绝）； 为空时退回黑名单模式，内置拒绝可执行/脚本后缀。&lt;/p&gt; /<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:133</span> |
+| `ypbin.storage.local[].blocked-extensions` | `list<String>` | new ArrayList&lt;&gt;() | 额外拒绝的扩展名黑名单（小写、不含点）。 &lt;p&gt;语义是&lt;b&gt;追加&lt;/b&gt;到内置拒绝集合（{@code jsp}/{@code php}/{@code sh}/{@code exe} 等）， 不能借此放行内置项；确需上传此类文件时用 {@link #allowedExtensions} 显式白名单。&lt;/p&gt; /<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:141</span> |
+| `ypbin.storage.local[].tmp-dir` | `string` | "" | 上传临时文件目录；为空表示与目标文件同目录（同一文件系统，移入为原子操作）。 &lt;p&gt;指向独立挂载点（如内存盘）时临时目录与存储根目录可能不在同一文件系统， 此时策略会自动回退为「复制到目标目录 + 原子改名」并输出 WARN，不会留下残缺文件。&lt;/p&gt; /<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:149</span> |
+| `ypbin.storage.oss[].platform` | `string` | — | 平台标识（唯一键）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:220</span> |
+| `ypbin.storage.oss[].enabled` | `boolean` | true | 是否启用<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:223</span> |
+| `ypbin.storage.oss[].endpoint` | `string` | — | 服务端点<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:226</span> |
+| `ypbin.storage.oss[].region` | `string` | "us-east-1" | 区域<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:229</span> |
+| `ypbin.storage.oss[].access-key` | `string` | — | 访问密钥 ID<br>可选值：—<br><strong>注意</strong>：通过环境变量或密钥管理服务注入。 / 敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：StorageProperties.java:232</span> |
+| `ypbin.storage.oss[].secret-key` | `string` | — | 访问密钥<br>可选值：—<br><strong>注意</strong>：禁止写入仓库或日志。 / 敏感配置不得提交到版本库或打印到日志，生产环境应使用环境变量或密钥管理服务。<br><span class="cfg-src">来源：StorageProperties.java:235</span> |
+| `ypbin.storage.oss[].bucket` | `string` | — | 桶名<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:238</span> |
+| `ypbin.storage.oss[].path-style-access` | `boolean` | true | 是否使用 path-style 访问（MinIO 等需开启）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:241</span> |
+| `ypbin.storage.oss[].domain` | `string` | "" | 访问域名前缀（自定义 CDN 域名，为空则由客户端生成）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:244</span> |
+| `ypbin.storage.oss[].api-call-timeout-seconds` | `int` | 30 | 单次 API 调用总超时（秒），含重试；默认 30<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:247</span> |
+| `ypbin.storage.oss[].api-call-attempt-timeout-seconds` | `int` | 10 | 单次尝试超时（秒，含建连与一次往返）；默认 10<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：StorageProperties.java:250</span> |
+| `spring.servlet.multipart.max-file-size` | `dataSize` | — | Servlet 单文件上传上限；应与 ypbin.storage.max-file-size 协同。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:902</span> |
+| `spring.servlet.multipart.max-request-size` | `dataSize` | — | Servlet 单请求 multipart 总大小上限。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：MODULES.md:902</span> |
 
 </div>
 
@@ -677,6 +723,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.tools.rate-limit.distributed` | `boolean` | true | 限流存储是否优先使用 Redis 分布式实现（存在 StringRedisTemplate 时生效），否则使用内存兜底。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.tools.rate-limit.enabled` | `boolean` | true | 是否启用限流切面 @RateLimit。<br>可选值：—<br><strong>注意</strong>：— |
 | `ypbin.tools.rate-limit.trust-forwarded` | `boolean` | false | byIp 限流是否信任转发头（X-Forwarded-For/X-Real-IP 等）解析客户端 IP。默认 false：只取真实对端地址（request.getRemoteAddr()），防伪造转发头绕过限流；确经可信反向代理清洗转发头时置 true。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RateLimitProperties.java:35</span> |
+| `ypbin.tools.trusted-proxies` | `list<String>` | — | 可信代理（精确 IP 或 CIDR）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ToolsProperties.java:42</span> |
 
 </div>
 
@@ -720,16 +767,21 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.web.api-version.resolver` | `apiVersionProperties$Resolver` | header | 版本解析方式：HEADER（默认）/ QUERY&#95;PARAM / PATH&#95;SEGMENT<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiVersionProperties.java:41</span> |
 | `ypbin.web.api-version.supported-versions` | `list<String>` | — | 显式支持的版本清单，为空表示自动探测（由已注册映射的 version 声明推导）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiVersionProperties.java:59</span> |
 | `ypbin.web.api-version.version-required` | `boolean` | false | 是否要求请求必须携带版本；false 时缺省使用 #defaultVersion<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：ApiVersionProperties.java:53</span> |
-| `ypbin.web.base-enum.enabled` | `boolean` | true | 条件开关：ypbin.web.base-enum.enabled=true 时装配 WebAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebAutoConfiguration.java:89</span> |
-| `ypbin.web.cors.allow-credentials` | `boolean` | true | 是否允许携带凭证<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:51</span> |
-| `ypbin.web.cors.allowed-headers` | `list<String>` | &#42; | 允许的请求头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:45</span> |
-| `ypbin.web.cors.allowed-methods` | `list<String>` | &#42; | 允许的请求方法<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:42</span> |
-| `ypbin.web.cors.allowed-origin-patterns` | `list<String>` | &#42; | 允许的来源模式（支持 https&#58;//&#42;.example.com 形式）<br>可选值：—<br><strong>注意</strong>：生产环境避免通配跨域来源；启用凭证时必须使用受控来源。<br><span class="cfg-src">来源：CorsProperties.java:39</span> |
+| `ypbin.web.base-enum.enabled` | `boolean` | true | 条件开关：ypbin.web.base-enum.enabled=true 时装配 WebAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebAutoConfiguration.java:104</span> |
+| `ypbin.web.cors.allow-credentials` | `boolean` | false | 是否允许携带凭证（Cookie / Authorization）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:62</span> |
+| `ypbin.web.cors.allowed-headers` | `list<String>` | &#42; | 允许的请求头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:50</span> |
+| `ypbin.web.cors.allowed-methods` | `list<String>` | &#42; | 允许的请求方法<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:47</span> |
+| `ypbin.web.cors.allowed-origin-patterns` | `list<String>` | — | 允许的来源模式（支持 https&#58;//&#42;.example.com 形式）。<br>可选值：—<br><strong>注意</strong>：生产环境避免通配跨域来源；启用凭证时必须使用受控来源。<br><span class="cfg-src">来源：CorsProperties.java:44</span> |
 | `ypbin.web.cors.enabled` | `boolean` | false | 是否启用跨域，默认关闭<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:36</span> |
-| `ypbin.web.cors.exposed-headers` | `list<String>` | — | 暴露给浏览器的响应头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:48</span> |
-| `ypbin.web.cors.max-age` | `long` | 3600 | 预检请求缓存时间（秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:54</span> |
+| `ypbin.web.cors.exposed-headers` | `list<String>` | — | 暴露给浏览器的响应头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:53</span> |
+| `ypbin.web.cors.max-age` | `long` | 3600 | 预检请求缓存时间（秒）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：CorsProperties.java:65</span> |
 | `ypbin.web.repeatable-read.enabled` | `boolean` | false | 是否启用可重复读请求过滤器，默认关闭（签名等需要重复读 body 的能力依赖它，需显式开启）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RepeatableReadProperties.java:33</span> |
 | `ypbin.web.repeatable-read.max-body-bytes` | `long` | — | 单请求可缓存请求体的最大字节数，默认 10MB；超限请求体拒绝缓存并中止读取（防止超大请求体占满内存）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RepeatableReadProperties.java:36</span> |
+| `ypbin.web.request-id.enabled` | `boolean` | true | 是否启用请求 ID 与 MDC 关联，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RequestIdMdcProperties.java:32</span> |
+| `ypbin.web.request-id.header-name` | `string` | X-Request-Id | 请求头名称，默认 X-Request-Id<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RequestIdMdcProperties.java:35</span> |
+| `ypbin.web.request-id.mdc-key` | `string` | requestId | 写入 MDC 的键名，默认 requestId<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：RequestIdMdcProperties.java:38</span> |
+| `ypbin.web.security-headers.enabled` | `boolean` | true | 是否启用安全响应头过滤器，默认开启<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SecurityHeadersProperties.java:70</span> |
+| `ypbin.web.security-headers.headers` | `map<String,String>` | — | 头名 → 头值；值为空字符串表示不注入该头<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：SecurityHeadersProperties.java:73</span> |
 | `ypbin.web.xss.enabled` | `boolean` | false | 是否启用 XSS 过滤，默认关闭（需显式开启）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XssProperties.java:34</span> |
 | `ypbin.web.xss.excludes` | `list<String>` | — | 放行路径（这些路径不做 XSS 清洗），支持 Ant 风格<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XssProperties.java:37</span> |
 | `spring.mvc.throw-exception-if-no-handler-found` | `boolean` | true | 未匹配处理器时抛出异常，以便统一输出 JSON 404。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：WebDefaultsEnvironmentPostProcessor.java:48</span> |
@@ -750,7 +802,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 | `ypbin.xxl-job.admin-addresses` | `string` | — | 调度中心地址（多个逗号分隔），如 http&#58;//localhost:8080/xxl-job-admin<br>可选值：—<br><strong>注意</strong>：缺失时启动即抛错暴露，禁止静默降级<br><span class="cfg-src">来源：XxlJobProperties.java:50</span> |
 | `ypbin.xxl-job.appname` | `string` | — | 执行器名称（AppName），admin 端按此注册与路由<br>可选值：—<br><strong>注意</strong>：缺失时启动即抛错暴露，禁止静默降级<br><span class="cfg-src">来源：XxlJobProperties.java:62</span> |
 | `ypbin.xxl-job.enabled` | `boolean` | false | 是否启用 XXL-JOB 执行器<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XxlJobProperties.java:47</span> |
-| `ypbin.xxl-job.glue-enabled` | `boolean` | true | 是否启用 GLUE（非 BEAN）模式任务（3.5.0 新增，执行器维度；默认 true）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XxlJobProperties.java:89</span> |
+| `ypbin.xxl-job.glue-enabled` | `boolean` | false | 是否启用 GLUE（非 BEAN）模式任务（3.5.0 新增，执行器维度；&#42;&#42;默认关闭&#42;&#42;）。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XxlJobProperties.java:92</span> |
 | `ypbin.xxl-job.ip` | `string` | — | 执行器 IP（为空自动获取）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XxlJobProperties.java:68</span> |
 | `ypbin.xxl-job.log-path` | `string` | — | 执行器日志保存路径。<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XxlJobProperties.java:79</span> |
 | `ypbin.xxl-job.log-retention-days` | `integer` | 30 | 执行器日志保存天数（默认 30）<br>可选值：—<br><strong>注意</strong>：—<br><span class="cfg-src">来源：XxlJobProperties.java:82</span> |
@@ -766,7 +818,7 @@ description: ypbin-starter 全量配置项、默认值、启用条件与生产�
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `ypbin.data-permission.enabled` | `boolean` | — | 条件开关：ypbin.data-permission.enabled=true 时装配 DataPermissionAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataPermissionAutoConfiguration.java:49</span> |
+| `ypbin.data-permission.enabled` | `boolean` | — | 条件开关：ypbin.data-permission.enabled=true 时装配 DataPermissionAutoConfiguration。<br>可选值：true<br><strong>注意</strong>：—<br><span class="cfg-src">来源：DataPermissionAutoConfiguration.java:55</span> |
 
 </div>
 

@@ -19,6 +19,8 @@ ypbin:
     exclude-api-doc: true        # 有 SpringDoc 时自动放行文档路径（默认开）
 ```
 
+**路径归一化与绕过防护（4.5.0）**：管理端点守卫（`ypbin.security.management.*`）使用统一 `PathNormalizer` 判定路径（解码、折叠点段、剥离矩阵参数），`/%61ctuator/env`、`/actuator;x=1/heapdump` 等编码或矩阵参数绕过形态不再命中公开/豁免规则；不可信路径按 fail-closed 处理。
+
 **登录校验与注解鉴权是两个独立开关**：`interceptor` 只管 `StpUtil.checkLogin()`，`annotation-check` 只管方法上的 `@SaCheckPermission` / `@SaCheckRole` / `@SaCheckLogin`。**微服务下游服务**（没有 Sa-Token 会话、身份来自网关注入的身份头）应配 `interceptor: false` 而保留 `annotation-check: true`（默认）——这样既不会因登录校验必然失败而 401，注解鉴权又真的生效；两者都设为 `false` 时不注册任何拦截器。
 
 > **升级提示**：在更早的版本里这两件事共用一个开关，下游关掉登录校验会把注解鉴权一起关掉（权限码变成装饰性的）。若你的服务此前配的是 `interceptor: false`，升级后注解鉴权会**开始生效**——请确认已开启 `ypbin.security.identity.enabled=true`（或单体模式有会话）且权限数据已配齐，否则原本「能调用」的端点会开始返回 401/403。

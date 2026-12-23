@@ -89,7 +89,7 @@ const t = computed(() =>
     : {
         kicker: '能力全景',
         title: '你要的都有，按需取用。',
-        desc: '一个地基（ypbin-starter）、一套后台（ypbin-admin）与一个前端（ypbin-admin-ui），三层边界、36 个 Maven 模块独立发布：用哪个引哪个，用不到的模块不进 classpath。',
+        desc: '一个地基（ypbin-starter）、一套后台（ypbin-admin）与一个前端（ypbin-admin-ui），三层边界、Maven 模块独立发布：用哪个引哪个，用不到的模块不进 classpath。',
         linkText: '查看 starter 分层能力图谱',
         linkHref: '/products/starter',
         groups: zhGroups
