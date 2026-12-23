@@ -43,6 +43,9 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Generate configuration reference
         run: pnpm docs:config
+
+      - name: Verify committed configuration reference is in sync
+        run: git diff --exit-code -- docs/guide/config/starter.md scripts/generated/starter-config-metadata.json
       - name: Validate screenshot artifacts
         run: pnpm screenshots:validate
       - name: Typecheck
