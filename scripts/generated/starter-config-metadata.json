@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:12:21.949Z",
+  "generatedAt": "2026-12-23T07:26:38.447Z",
   "sourceRoot": "ypbin-starter",
   "methodology": [
     "扫描各模块 target/classes/META-INF/spring-configuration-metadata.json（spring-boot-configuration-processor 产物）",
@@ -2937,8 +2937,15 @@
           "module": "ypbin-starter-cloud-gateway",
           "key": "ypbin.gateway.auth.exclude-paths",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "/actuator/health",
+            "/actuator/health/**",
+            "/actuator/info",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "",
@@ -2948,7 +2955,14 @@
             "如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。"
           ],
           "sources": [],
-          "default": null,
+          "default": [
+            "/actuator/health",
+            "/actuator/health/**",
+            "/actuator/info",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
+          ],
           "values": [],
           "notes": [
             "如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。"
@@ -3489,8 +3503,8 @@
           "module": "ypbin-starter-cloud-gateway",
           "key": "ypbin.gateway.rate-limit.path-prefixes",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [],
           "required": false,
           "requiredWhen": null,
           "description": "生效路径前缀（任一命中即限流；为空 = 过滤器不生效，不碰 Redis）。",
@@ -3504,7 +3518,7 @@
               "line": 45
             }
           ],
-          "default": null,
+          "default": [],
           "values": [],
           "notes": [],
           "source": [
@@ -8026,8 +8040,13 @@
           "module": "ypbin-starter-log",
           "key": "ypbin.log.access.mask-headers",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "authorization",
+            "cookie",
+            "token",
+            "x-gateway-signed"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "敏感请求头关键字（头名小写包含即掩码值），默认掩码授权/会话相关头",
@@ -8041,7 +8060,12 @@
               "line": 40
             }
           ],
-          "default": null,
+          "default": [
+            "authorization",
+            "cookie",
+            "token",
+            "x-gateway-signed"
+          ],
           "values": [],
           "notes": [],
           "source": [
@@ -10417,8 +10441,8 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.excludes",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [],
           "required": false,
           "requiredWhen": null,
           "description": "放行路径（无需登录即可访问），支持 Ant 风格",
@@ -10432,7 +10456,7 @@
               "line": 65
             }
           ],
-          "default": null,
+          "default": [],
           "values": [],
           "notes": [],
           "source": [
@@ -10487,8 +10511,8 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.identity.trusted-source-header",
           "type": "java.lang.String",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": "X-Gateway-Signed",
           "required": false,
           "requiredWhen": null,
           "description": "身份头来源标记头名（由可信网关在清洗外部身份头后签发）。",
@@ -10502,7 +10526,7 @@
               "line": 46
             }
           ],
-          "default": null,
+          "default": "X-Gateway-Signed",
           "values": [],
           "notes": [],
           "source": [
@@ -10843,8 +10867,11 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.management.public-paths",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "/health",
+            "/info"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "放行的公开端点（相对 #basePath 的路径，支持 Ant 风格），默认放行 health/info——这两个端点是有意公开的（可用性探针），不得误伤。",
@@ -10858,7 +10885,10 @@
               "line": 58
             }
           ],
-          "default": null,
+          "default": [
+            "/health",
+            "/info"
+          ],
           "values": [],
           "notes": [],
           "source": [
@@ -12484,8 +12514,8 @@
           "module": "ypbin-starter-storage",
           "key": "ypbin.storage.max-file-size",
           "type": "java.lang.Long",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": 104857600,
           "required": false,
           "requiredWhen": null,
           "description": "单次上传默认最大字节数，默认 100MB；-1 表示不限制",
@@ -12499,7 +12529,7 @@
               "line": 50
             }
           ],
-          "default": null,
+          "default": 104857600,
           "values": [],
           "notes": [],
           "source": [
