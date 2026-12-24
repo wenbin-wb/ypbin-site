@@ -20,7 +20,7 @@ const hero = computed(() => {
   const stable = `v${sourceManifest.stableStarterVersion}`
   if (isEn.value) {
     return {
-      eyebrow: 'Spring Boot 4.1 · Java 21 · Vue 3',
+      eyebrow: 'Spring Boot 4.2 · Java 21 · Vue 3',
       titleLead: 'System-level details rarely fix themselves — ',
       titleEm: 'we make them right by default.',
       lead:
@@ -35,7 +35,7 @@ const hero = computed(() => {
     }
   }
   return {
-    eyebrow: 'Spring Boot 4.1 · Java 21 · Vue 3',
+    eyebrow: 'Spring Boot 4.2 · Java 21 · Vue 3',
     titleLead: '细节不会自己变对，',
     titleEm: '但可以替你变对。',
     lead:

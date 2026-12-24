@@ -15,6 +15,13 @@ MyBatis-Plus 增强，引入即生效：
 - 逻辑删除：`isDeleted` 带 `@TableLogic`，默认规则（0 未删/1 已删）开箱生效，删除转 UPDATE、查询自动过滤；不需要逻辑删除的表对应实体不继承 `BaseEntity` 或建表不加该列即可。
 - 拦截器编排：多租户、数据权限等通过 `InnerInterceptorProvider` 按 order 贡献内部拦截器，顺序可控（租户/数据权限先于分页）。
 
+**数据访问防护与审计（4.6.0）**
+
+- **防全表更新/删除**：默认启用 `BlockAttackInnerInterceptor`（`ypbin.data.block-attack.enabled=true`），对缺少 WHERE 条件的 UPDATE/DELETE 直接拒绝。
+- **乐观锁**：默认启用 `OptimisticLockerInnerInterceptor`（`ypbin.data.optimistic-locker.enabled=true`）；实体字段标注 `@Version` 后，更新时自动追加版本号条件，需检查更新影响行数处理并发冲突。
+- **慢 SQL 审计**：默认启用（`ypbin.data.slow-sql.enabled=true`，`threshold-ms` 默认 `1000`）；超阈值时记录 WARN（`sqlId` 与耗时，不输出 SQL 文本），classpath 存在 `MeterRegistry` 时同时上报 `ypbin.data.sql.slow` 指标。
+- **事务提交后执行**：注入 `TransactionAfterCommit`，调用 `execute(Runnable)`——当前存在活跃事务时在提交成功后执行（回滚不执行），无事务时立即执行，适用于发消息、清缓存等副作用。
+
 ```java
 // 默认雪花 ID（Long），无需再声明 id 字段
 public class Article extends BaseEntity {

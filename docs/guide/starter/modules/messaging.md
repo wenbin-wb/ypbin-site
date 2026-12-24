@@ -5,6 +5,16 @@ description: 消息（邮件 / WebSocket / SSE / MQTT） 模块能力说明与�
 
 # messaging — 消息（邮件 / WebSocket / SSE / MQTT）
 
+**消息模板渲染（4.6.0）**：`MessageTemplateRenderer` 提供轻量 `{key}` 占位符替换，不依赖 Thymeleaf/Freemarker；未命中的占位符原样保留，`escape(value)` 做 HTML 转义（适用于 HTML 邮件/通知）：
+
+```java
+@Autowired
+private MessageTemplateRenderer renderer;
+
+String text = renderer.render("Hello {name}, your code is {code}.", Map.of("name", "Tom", "code", "123456"));
+String html = renderer.render("<p>{name}</p>", Map.of("name", renderer.escape(userName)));
+```
+
 **邮件**：SMTP 配置默认读 `ypbin.mail.*`，也可由业务方实现 `MailConfigProvider` 从数据库读取，支持后台可视化配置、改完不重启即时生效（`MailService` 按配置指纹缓存底层 sender，配置变化自动重建）：
 
 ```yaml
@@ -111,6 +121,8 @@ ypbin:
 
 **长连接保活与回收**：默认 `timeout: 0`（不设总超时）+ 心跳（默认 30 秒一条 `: ping` 注释帧）——心跳保活中间代理并尽早发现死连接（发送失败即回收），适合通知中心等长连接场景（前端 `EventSource` 有自动重连兜底）。若配了有限 `timeout`，连接到点由容器回收（Tomcat 的异步超时是**自建连起算的总超时**，心跳无法重置），回收时全局异常处理器已静默化处理，不会刷 ERROR 日志、前端自动重连后无感续连。
 
+**断线补推（4.6.0）**：默认开启内存事件缓冲（`ypbin.sse.event-store.enabled=true`，每 audience 保留 `capacity-per-audience` 条，默认 100）。`EventSource` 重连时携带的 `Last-Event-ID` 会由内置订阅端点传入 `SseEmitterManager.connect(userId, lastEventId)` / `connectAll(audiences, lastEventId)`，补发该 ID 之后的积压事件；容量溢出只保留最近 N 条，游标不可解析或来自另一发号序列时回放整个有界缓冲（客户端应按事件 ID 去重）。缓冲在进程内，多实例部署需用分布式 `SseEventStore` 实现覆盖；无 audience 的 `broadcast` 不进入回放缓冲。
+
 **订阅端点的安全模型**：内置端点**不接收前端传入的 userId**，而是由服务端从登录态解析当前用户来建立连接——前端连接参数无需被信任，从根源杜绝「凭 URL 上的 userId 订阅他人推送」的越权。
 
 因此内置端点仅在存在 `SseUserIdResolver` Bean 时才注册：**引入 security 模块即自动桥接**一个基于登录会话的实现（用当前登录用户 ID 订阅）；未引入 security（或无该 Bean）时内置端点不注册，需自行提供实现或自建带鉴权的端点。
@@ -183,6 +195,8 @@ ypbin:
   mqtt:
     enabled: true
     url: tcp://127.0.0.1:1883
+    connection-timeout: 10          # 连接超时(秒)，默认 10
+    time-to-wait: 30                # 连接/断开等待超时(秒)，默认 30；Paho 默认 -1 会无限阻塞
     default-qos: 1
     automatic-reconnect: true       # 断线自动重连
     max-reconnect-delay: 30000      # 重连退避上限(ms)

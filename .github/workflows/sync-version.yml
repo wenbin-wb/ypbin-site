@@ -2,8 +2,10 @@ name: Sync starter version
 
 on:
   repository_dispatch:
-    types: [starter-release]
+    types: [starter-release, starter-metadata-updated]
   workflow_dispatch:
+  schedule:
+    - cron: '15 3 * * *' 
 
 permissions:
   contents: write
@@ -27,6 +29,19 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+
+      - name: 检出 starter 元数据来源
+        uses: actions/checkout@v4
+        with:
+          repository: wenbin-wb/ypbin-starter
+          path: starter
+          ref: master
+          fetch-depth: 1
+
+      - name: 同步 starter 配置元数据
+        env:
+          STARTER_REPO_ROOT: ${{ github.workspace }}/starter
+        run: node scripts/sync-starter-config-metadata.mjs
 
       - name: 拉取 starter 最新 Release 版本
         id: version
@@ -56,9 +71,14 @@ jobs:
           # 只提交 releases.json 这一处改动。文档源文件必须保留 @STARTER_VERSION@ 占位符，
           # 由 pnpm build 内部 inject → 构建 → restore；此处若先行 inject 再提交，
           # 会把注入后的真实版本写死进文档、永久丢失占位符（占位符一旦丢失，后续注入全部失效）。
-          git add docs/.vitepress/data/releases.json
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "docs(release): 同步 starter v$VERSION 版本到文档" || echo "无变更需提交"
-          git push
+          git add \
+            docs/.vitepress/data/releases.json \
+            scripts/generated/starter-config-metadata.json \
+            docs/guide/config/starter.md
+          git diff --cached --quiet || {
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "docs(release): 同步 starter v$VERSION 版本与配置参考到文档"
+            git push
+          }
 
       - name: 校验文档构建
-        run: pnpm install --frozen-lockfile && pnpm docs:config && pnpm build
+        run: pnpm install --frozen-lockfile && pnpm docs:config && git diff --exit-code -- docs/guide/config/starter.md scripts/generated/starter-config-metadata.json && pnpm build
