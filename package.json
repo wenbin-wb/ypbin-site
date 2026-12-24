@@ -30,12 +30,12 @@
     "vue": "3.5.45"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0",
-    "@types/node": "26.6.6",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
     "pagefind": "1.6.0",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.14",
-    "wrangler": "4.158.0"
+    "vue-tsc": "3.4.3",
+    "wrangler": "4.176.0"
   }
 }
