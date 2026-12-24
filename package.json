@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@pagefind/default-ui": "1.6.0",
-    "shiki": "4.6.0",
+    "shiki": "4.6.1",
     "vitepress": "1.6.4",
     "vue": "3.5.47"
   },
