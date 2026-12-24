@@ -20,7 +20,7 @@ description: ypbin 的常见问题与解答，答案以本站文档与源码为�
 
 | 产品 | 环境 |
 |------|------|
-| ypbin-starter | Java 21 + Maven（Spring Boot 4.1.x） |
+| ypbin-starter | Java 21 + Maven（Spring Boot 4.2.x） |
 | ypbin-admin | Java 21 + MySQL + Redis |
 | ypbin-admin-ui | Node 22.18+ + pnpm 11 |
 

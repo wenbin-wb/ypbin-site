@@ -5,5 +5,5 @@ description: ypbin 提供 Spring Boot 系统级基础能力集合（ypbin-starte
 head:
   - - meta
     - name: keywords
-      content: ypbin, ypbin-starter, Spring Boot starter, Spring Boot 4.1, Java 21, Maven Central, ypbin-admin, 后台管理系统, ypbin-admin-ui, Vue 3, 微服务
+      content: ypbin, ypbin-starter, Spring Boot starter, Spring Boot 4.2, Java 21, Maven Central, ypbin-admin, 后台管理系统, ypbin-admin-ui, Vue 3, 微服务
 ---
