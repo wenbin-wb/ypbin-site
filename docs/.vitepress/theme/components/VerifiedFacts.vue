@@ -13,13 +13,13 @@ const facts = computed(() =>
     ? [
         { dt: 'ypbin-starter', value: `v${stable}`, detail: 'Stable · Maven Central' },
         { dt: 'ypbin-admin', value: '1.0.0-SNAPSHOT', detail: `In development · built on starter v${stable}` },
-        { dt: 'Runtime baseline', value: 'Java 21', detail: 'Spring Boot 4.1.0 · JDK 21' },
+        { dt: 'Runtime baseline', value: 'Java 21', detail: 'Spring Boot 4.2.1 · JDK 21' },
         { dt: 'License', value: 'Apache 2.0', detail: 'Free to use in commercial projects' }
       ]
     : [
         { dt: 'ypbin-starter', value: `v${stable}`, detail: '稳定版 · Maven Central' },
         { dt: 'ypbin-admin', value: '1.0.0-SNAPSHOT', detail: `开发中 · 依赖 starter v${stable}` },
-        { dt: '运行基线', value: 'Java 21', detail: 'Spring Boot 4.1.0 · JDK 21' },
+        { dt: '运行基线', value: 'Java 21', detail: 'Spring Boot 4.2.1 · JDK 21' },
         { dt: '协议', value: 'Apache 2.0', detail: '可自由用于商业项目' }
       ]
 )

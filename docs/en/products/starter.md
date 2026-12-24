@@ -23,7 +23,7 @@ When several Spring Boot services keep re-implementing unified responses, except
 
 ## Module layers
 
-Modules are grouped by dependency direction: an upper layer may depend on lower ones, while the foundation layer never depends upward on extensions or microservice layers. The full set maps one-to-one onto the modules of the root aggregator POM — **36 modules** in total.
+Modules are grouped by dependency direction: an upper layer may depend on lower ones, while the foundation layer never depends upward on extensions or microservice layers. The modules map onto the modules of the root aggregator POM; see the [Starter module overview](/guide/starter/modules/) for the full list (Chinese docs available).
 
 | Layer | Modules | Role |
 | --- | --- | --- |

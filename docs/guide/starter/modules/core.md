@@ -27,7 +27,7 @@ public CaptchaService(ImageCaptchaApplication application,
 
 `jspecify` 版本由 `spring-boot-dependencies` 统一管理，声明依赖时无需写版本号。**实现框架接口时不需要再写 `@NonNull`**——被实现方所在包已 `@NullMarked`，参数默认即非空，重复标注只会带来废弃告警。
 
-## 环境后置处理器注册（Spring Boot 4.1）
+## 环境后置处理器注册（Spring Boot 4.1+）
 
 Starter 各模块通过 `EnvironmentPostProcessor` 注入 `ypbin.*` 默认值。Spring Boot 4.1 起接口与注册键都已迁移，**两处必须同时改**：
 
@@ -96,4 +96,17 @@ List<MenuNode> tree2 = TreeUtils.build(flatList, 0L);   // 指定根父 ID
 
 - **访问路径**：`GET /actuator/ypbin`
 - **返回内容**：当前 Starter 版本、JDK 版本、Spring Boot 版本、已激活的全部 `ypbin-starter-*` 自动装配类清单，以及核心特性（security, ai, excel, redis, mybatisPlus, tenant, gateway, license 等）的探测状态。
+
+## 对象差异对比 `BeanDiffUtils`
+
+`cn.ypbin.starter.core.util.BeanDiffUtils` 对比两个同类型对象的顶层字段，返回不可变的差异列表（`FieldDiff(fieldName, oldValue, newValue)` record），适合操作日志与审计记录：
+
+```java
+List<BeanDiffUtils.FieldDiff> changed = BeanDiffUtils.diff(oldUser, newUser);
+List<BeanDiffUtils.FieldDiff> filtered = BeanDiffUtils.diff(oldUser, newUser, Set.of("updateTime"));
+```
+
+- 只比对顶层字段、不递归；包含父类字段，跳过 static/合成字段，数组按内容比较；只返回值发生变化的字段。
+- 字段标注 `@Sensitive`（json 模块）或字段名命中 `SensitiveFieldNames`（log 模块）时，差异值替换为 `***`。两个判据按可选依赖探测：宿主未引入对应模块时该判据不生效，敏感字段可能以明文出现在差异结果中。
+- 结果列表不可变，可直接写入日志或响应模型。
 

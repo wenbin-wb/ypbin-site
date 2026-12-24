@@ -45,7 +45,7 @@ const t = computed(() => {
       card1: {
         num: '01',
         title: 'Embed starter in your own service',
-        desc: `Import the BOM, declare the modules you need, and auto-configuration takes over — zero config. The stable v${starterVersion} (Java 21 · Spring Boot 4.1) is published to Maven Central.`,
+        desc: `Import the BOM, declare the modules you need, and auto-configuration takes over — zero config. The stable v${starterVersion} (Java 21 · Spring Boot 4.2) is published to Maven Central.`,
         linkText: 'Full quick start (Chinese docs available)',
         linkHref: '/guide/starter/'
       },
@@ -67,7 +67,7 @@ const t = computed(() => {
     card1: {
       num: '01',
       title: '在自己的服务里接入 starter',
-      desc: `引入 BOM 后按需声明模块依赖，自动装配、零配置。稳定版 v${starterVersion}（Java 21 · Spring Boot 4.1）已发布 Maven Central。`,
+      desc: `引入 BOM 后按需声明模块依赖，自动装配、零配置。稳定版 v${starterVersion}（Java 21 · Spring Boot 4.2）已发布 Maven Central。`,
       linkText: '阅读完整快速开始',
       linkHref: '/guide/starter/'
     },

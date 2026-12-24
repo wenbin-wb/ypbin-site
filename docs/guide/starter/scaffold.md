@@ -5,7 +5,7 @@ description: 用 ypbin-starter 生成可直接运行的项目骨架（四种预�
 
 # 项目脚手架
 
-starter 不只是依赖库，也提供**项目生成器**：从一个可直接编译运行的骨架开始，而不是自行挑选 38 个模块。
+starter 不只是依赖库，也提供**项目生成器**：从一个可直接编译运行的骨架开始，而不是自行挑选模块。
 
 ## 生成项目
 
@@ -93,7 +93,7 @@ class MyCacheIT {
   ::: tip 别用 `dependency:analyze` 替代它
   对 starter/BOM 这类项目，`dependency:analyze` 的「未使用声明」几乎全是假阳性（`spring-boot-starter-web`、`mybatis-plus-...-starter`、`configuration-processor` 都被判未使用，但分别是运行期与注解处理期必需），照它删依赖会直接坏掉自动装配。真正可执行的是**版本收敛**。
   :::
-- **发布前置门禁**：`bash tools/preflight.sh` 一次跑全五道门禁（全量构建含 35 项架构测试、NullAway、依赖收敛、集成测试、配置元数据漂移）。`-Prelease` 会让承载非发布模块的 profile 失效、架构门禁不再进入发布反应堆，所以发布前必须单独跑一次；脚本在 Docker 不可用时**显式失败**而不是静默跳过集成测试。
+- **发布前置门禁**：`bash tools/preflight.sh` 一次跑全六道门禁（全量构建含架构测试、NullAway、依赖收敛、集成测试、配置元数据漂移、埋点事件目录）。`-Prelease` 会让承载非发布模块的 profile 失效、架构门禁不再进入发布反应堆，所以发布前必须单独跑一次；脚本在 Docker 不可用时**显式失败**而不是静默跳过集成测试。
 - **架构约束测试**：`ypbin-starter-architecture-tests`（不发布）用 ArchUnit 把编码铁律变为构建失败——分层依赖、`@Bean` 覆盖语义、`@Transactional` 显式 `rollbackFor`、禁字段注入、禁 `printStackTrace`/`System.out`，以及字节码不可见的源码规则（禁内联全限定类名、Lombok `@Data` 边界、`@AutoConfiguration` 注册、集合字面量工厂、`EnvironmentPostProcessor` 注册）。规则自带**有效性自检**，防止规则写错却永远通过。
 - **运行时注册可见性**：`RegistrationDiscoveryTest` 用 Spring Boot 实际使用的 `SpringFactoriesLoader` 加载 classpath 上的 `spring.factories`，断言所有 `EnvironmentPostProcessor` 都能被发现——源码扫描只能证明「写对了键」，这一步才能证明「Boot 真的找得到」。
 
@@ -153,7 +153,7 @@ java -jar target/benchmarks.jar -f 1 -wi 2 -i 3 -r 1s -w 1s       # 快速冒烟
 节点规模放大 10 倍、耗时放大 11.1 倍 ≈ 线性，印证 `TreeUtils.build` 的 O(n) 声明（若退化为 O(n²) 应约 100 倍）。快速冒烟档误差较大，做严肃对比请用完整运行。
 :::
 
-## 与 Spring Boot 4.x / Spring Framework 7 的写法对齐
+## 与 Spring Boot 4.2 / Spring Framework 7 的写法对齐
 
 脚手架默认按新基线写法生成，避免接入方从旧教程抄到已废弃的 API：
 
@@ -169,11 +169,11 @@ java -jar target/benchmarks.jar -f 1 -wi 2 -i 3 -r 1s -w 1s       # 快速冒烟
 
 > 验证方式：`mvn -o clean test-compile -Dmaven.compiler.showDeprecation=true`，主源码与测试源码均应零废弃告警；例外（如需覆盖旧算法兼容行为）用 `@SuppressWarnings("deprecation")` 并注明意图。
 
-## 空值语义：`@NullMarked` + NullAway（已纳管 21 个模块）
+## 空值语义：`@NullMarked` + NullAway
 
 只加 `@NullMarked` 注解而不做校验是**危险的**：它的语义是「未标注即非空」，一旦有返回值、参数或字段实际可能为 `null` 而没标 `@Nullable`，注解就在说谎——IDE 与静态分析会据此做出错误的非空假设，比不标注更糟。
 
-所以本项目采用「注解 + 编译期校验」一起上，并按模块逐个推进。**当前已纳管 21 个模块**（共修复 **113 处**「实际可空却标注非空」，其中起点模块 `core` 的 4 处是真实潜在 NPE）；剩余 12 个大模块（`security`/`messaging`/`tools`/`license`/`storage`/`ai`/`json`/`log`/`sign`/`cloud-gateway`/`extension-tenant`/`job`）待推广。
+所以本项目采用「注解 + 编译期校验」一起上，全部主源码模块均已纳入 NullAway 检查；新增模块按需通过 `nullaway.packages` 声明继续纳入。
 
 纳管一个新模块只需一条命令（幂等，自动推导包根、生成 `@NullMarked` 的 `package-info.java`、声明属性与依赖）：
 
