@@ -48,7 +48,7 @@ system 服务只面向**服务间调用**暴露 `/internal/**` 内部端点（au
 - **认证与鉴权**：登录、Sa-Token 会话、登录客户端、在线用户 → starter security
 - **数据访问**：`BaseEntity` 审计字段、雪花 ID、逻辑删除、分页 → starter data
 - **多租户 / 数据权限** → starter extension-tenant / extension-datapermission
-- **CRUD 基类**：`BaseController` / `CrudController` / `BaseServiceImpl` → starter extension-crud
+- **CRUD 基类**：`CrudController` / `BaseServiceImpl` → starter extension-crud
 - **序列化**：Long 转字符串、字典翻译、引用翻译、脱敏 → starter json
 
 admin 侧不重造这些能力；发现 starter 缺能力或不好用时，反馈改进 starter，不在 admin 里绕开。各模块用法见 [Starter 模块文档](/guide/starter/modules/)。
@@ -89,7 +89,7 @@ admin 侧不重造这些能力；发现 starter 缺能力或不好用时，反�
 2. **建基础表 + 实体**：用户/角色/菜单/部门等业务表；实体继承 `BaseEntity`（自带雪花 ID、审计字段、状态、逻辑删除），多租户表继承 `TenantBaseEntity`。字段严守全链路同名。
 3. **实现 `PermissionProvider`**（必须）：接通 `@SaCheckPermission`。
 4. **登录流程**：`LoginHelper.login(userId, LoginClientRequest)` 按客户端策略登录 → `UserContext.setLoginUser(loginUser)` → 可选 `OnlineUserHelper.record(ip, browser, os)`。登录前 `PasswordAttemptLimiter.checkLocked` 判锁定、失败 `recordFailure`、成功 `reset`；改密用 `PasswordValidator.check`。
-5. **控制器写法**：自 starter v2.0.0 起 `BaseController` 已删除，业务控制器一律为普通 `@RestController`，响应用 `R.ok()/R.fail()` 静态工厂、请求上下文用 `WebRequestUtils`、当前用户用 `UserContext`（单体 boot）/`IdentityContext`（微服务 main）。接口形态简单稳定的资源也可继承 starter `extension-crud` 的 `CrudController` 复用 get/list/page/save/update/delete 六端点。
+5. **控制器写法**：自 starter v2.0.0 起 `BaseController` 已删除，业务控制器一律为普通 `@RestController`，响应用 `R.ok()/R.fail()` 静态工厂、请求上下文用 `WebRequestUtils`、当前用户用 `UserContext`（单体 boot）/`IdentityContext`（微服务 main）。接口形态简单稳定的资源也可继承 starter `extension-crud` 的 `CrudController` 复用 get/list/page/save/update/delete/deleteBatch/updateStatus 八个标准端点。
 6. **按需实现可选 Provider**：字典、引用翻译、数据权限、多租户等。
 7. **后台可配类**：客户端、密码策略、邮件、存储、开放应用要做成后台可配时，实现对应 `XxxConfigProvider` 从配置表读。
 8. **在线用户 / 强制下线**：直接注入 `OnlineUserService`（list / kickout）。

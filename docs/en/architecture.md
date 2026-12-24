@@ -47,7 +47,7 @@ admin-ui owns the browser-side interaction. Page visibility does not exist indep
 
 ## Version flow
 
-The stable integration baseline is the current stable starter line (Java 21 / Spring Boot 4.1). ypbin-admin currently ships as a development snapshot and ypbin-admin-ui as a private workspace build — see [Release status](/en/releases) for the live state of every product.
+The stable integration baseline is the current stable starter line (Java 21 / Spring Boot 4.2). ypbin-admin currently ships as a development snapshot and ypbin-admin-ui as a private workspace build — see [Release status](/en/releases) for the live state of every product.
 
 ## Outside the current commitment
 

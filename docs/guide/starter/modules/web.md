@@ -24,6 +24,31 @@ ypbin:
 
 XSS 过滤为**黑名单删除式**：对请求参数（Query/表单）与请求头逐一清洗，直接**删除**命中的危险片段（`<script>` 标签、`javascript:`/`vbscript:` 前缀、`on` 事件属性、`eval()/expression()` 等），并非对整段内容做 HTML 转义，只能拦截已知模式（删除式清洗的固有局限）。**JSON 请求体不在本过滤器范围**：包装器不读改写请求体、Jackson 反序列化层也未接入清洗器，JSON body 中的脚本内容会原样进入业务层——需要清洗 JSON 字符串字段时，请自行接入自定义的 Jackson `String` 反序列化清洗器。
 
+**请求链路 ID 与 MDC（4.6.0）**：默认开启 `RequestIdMdcFilter`（`ypbin.web.request-id.enabled=true`），以最高优先级从请求头（默认 `X-Request-Id`，可配 `header-name`）读取链路 ID，经 `RequestIdUtils` 校验/生成后写入 SLF4J MDC（默认键 `requestId`，可配 `mdc-key`）并回写响应头；请求结束在 `finally` 恢复/清理 MDC，避免线程池复用串号。与 `cloud-observability` 的同类过滤器按 Bean 名让位，不会重复注册。
+
+**HTTP 安全响应头（4.6.0）**：默认开启 `SecurityHeadersFilter`（`ypbin.web.security-headers.enabled=true`），默认注入：
+
+```text
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+```
+
+可用 `ypbin.web.security-headers.headers` 按「头名 → 头值」覆盖，某个头配成空字符串或 `null` 表示不注入该头；默认不注入 CSP / HSTS（需按部署环境自行配置）。过滤器在安全判定与 XSS 清洗之后、MVC 之前执行，错误响应同样覆盖。
+
+```yaml
+ypbin:
+  web:
+    request-id:
+      enabled: true
+      header-name: X-Request-Id
+      mdc-key: requestId
+    security-headers:
+      enabled: true
+      headers:
+        Referrer-Policy: ""   # 空字符串关闭单个头
+```
+
 **可重复读请求**：Servlet 请求体默认只能读一次。开启后以最高优先级包装请求，缓存 body 供签名校验、日志、Controller 等多方重复读取，解决"body 被上游读走后下游读空"。签名模块依赖它：
 
 ```yaml

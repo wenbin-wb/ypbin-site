@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-06T12:36:14.565Z",
+  "generatedAt": "2026-12-23T07:15:00.163Z",
   "sourceRoot": "ypbin-starter",
   "methodology": [
     "扫描各模块 target/classes/META-INF/spring-configuration-metadata.json（spring-boot-configuration-processor 产物）",
@@ -13,9 +13,9 @@
   "summary": {
     "moduleCount": 41,
     "modulesWithConfigCount": 31,
-    "customPropertyCount": 413,
-    "standardHostPropertyCount": 40,
-    "totalEntryCount": 453,
+    "customPropertyCount": 435,
+    "standardHostPropertyCount": 53,
+    "totalEntryCount": 488,
     "modulesWithoutMetadata": 11
   },
   "prefixIndex": [
@@ -258,7 +258,7 @@
           "defaultValue": true,
           "required": false,
           "requiredWhen": null,
-          "description": "是否启用 AI 模块，默认开启",
+          "description": "是否启用 AI 模块（伞开关，默认开启；关闭后 chat/rag/vector-store/memory/tool 全部不装配）",
           "allowedValues": [],
           "enablement": "配置值为 true 时满足该自动装配条件；未配置时同样满足。",
           "safetyNotes": [],
@@ -266,7 +266,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-ai/src/main/java/cn/ypbin/starter/ai/autoconfigure/AiProperties.java",
-              "line": 32
+              "line": 40
             }
           ],
           "default": true,
@@ -276,7 +276,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-ai/src/main/java/cn/ypbin/starter/ai/autoconfigure/AiProperties.java",
-              "line": 32
+              "line": 40
             }
           ],
           "group": "ypbin.ai",
@@ -571,7 +571,38 @@
           "deprecation": null
         }
       ],
-      "standardHostProperties": []
+      "standardHostProperties": [
+        {
+          "module": "ypbin-starter-ai",
+          "key": "spring.ai.openai.chat.options.stream-options.include-usage",
+          "type": "java.lang.Boolean",
+          "defaultDefined": false,
+          "defaultValue": null,
+          "required": false,
+          "requiredWhen": null,
+          "description": "Spring AI 流式用量回传开关；宿主自定义 stream-options.* 时必须显式设为 true，否则上游不回传 usage、用量字段为 null。starter 只做启动期告警，不自动补全。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-ai/src/main/java/cn/ypbin/starter/ai/autoconfigure/chat/AiStreamOptionsMissingIncludeUsageAutoConfiguration.java",
+              "line": 68
+            }
+          ],
+          "default": null,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-ai/src/main/java/cn/ypbin/starter/ai/autoconfigure/chat/AiStreamOptionsMissingIncludeUsageAutoConfiguration.java",
+              "line": 68
+            }
+          ]
+        }
+      ]
     },
     "ypbin-starter-api-crypto": {
       "configurationProperties": [
@@ -1693,6 +1724,26 @@
       "configurationProperties": [
         {
           "module": "ypbin-starter-cache",
+          "key": "ypbin.cache.batch-delete.scan-count",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 200,
+          "required": false,
+          "requiredWhen": null,
+          "description": "传递给 Redis SCAN 命令 COUNT 选项的步长，默认 RedisUtils#DEFAULT_SCAN_COUNT。",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": 200,
+          "values": [],
+          "notes": [],
+          "source": [],
+          "group": "ypbin.cache",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-cache",
           "key": "ypbin.cache.enabled",
           "type": "java.lang.Boolean",
           "defaultDefined": true,
@@ -1708,6 +1759,38 @@
           "values": [],
           "notes": [],
           "source": [],
+          "group": "ypbin.cache",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-cache",
+          "key": "ypbin.cache.load-wait-timeout",
+          "type": "java.time.Duration",
+          "defaultDefined": true,
+          "defaultValue": "5s",
+          "required": false,
+          "requiredWhen": null,
+          "description": "未抢到回源锁时的最长等待时间，默认 5 秒。",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cache/src/main/java/cn/ypbin/starter/cache/autoconfigure/CacheProperties.java",
+              "line": 44
+            }
+          ],
+          "default": "5s",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cache/src/main/java/cn/ypbin/starter/cache/autoconfigure/CacheProperties.java",
+              "line": 44
+            }
+          ],
           "group": "ypbin.cache",
           "deprecation": null
         },
@@ -2431,11 +2514,405 @@
               "line": 49
             }
           ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "ypbin.downstream.defaults-enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "下游服务默认属性注入总开关：开启时以最低优先级注入 ypbin.tenant.fail-on-missing-tenant=true（方向安全）；关闭后不注入这些默认值。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/DownstreamDefaultsEnvironmentPostProcessor.java",
+              "line": 89
+            }
+          ],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/DownstreamDefaultsEnvironmentPostProcessor.java",
+              "line": 89
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "ypbin.downstream.security-interceptor-disabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": false,
+          "required": false,
+          "requiredWhen": null,
+          "description": "显式 opt-in：设为 true 时本组件注入 ypbin.security.interceptor=false（关闭全局登录拦截）；默认 false，不自动放宽安全校验。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/DownstreamDefaultsEnvironmentPostProcessor.java",
+              "line": 99
+            }
+          ],
+          "default": false,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/DownstreamDefaultsEnvironmentPostProcessor.java",
+              "line": 99
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "spring.cloud.openfeign.client.config.default.connect-timeout",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 5000,
+          "required": false,
+          "requiredWhen": null,
+          "description": "OpenFeign 默认建连超时（毫秒）；starter 注入最低优先级默认值，业务可覆盖。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 76
+            }
+          ],
+          "default": 5000,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 76
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "spring.cloud.openfeign.client.config.default.read-timeout",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 10000,
+          "required": false,
+          "requiredWhen": null,
+          "description": "OpenFeign 默认读取超时（毫秒）；starter 注入最低优先级默认值，业务可覆盖。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 78
+            }
+          ],
+          "default": 10000,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 78
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "spring.cloud.compatibility-verifier.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": false,
+          "required": false,
+          "requiredWhen": null,
+          "description": "Spring Cloud compatibility-verifier 开关；starter 注入 false 以避免 Boot 4.x 兼容性误报。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 82
+            }
+          ],
+          "default": false,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 82
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "resilience4j.timelimiter.configs.default.timeout-duration",
+          "type": "java.lang.String",
+          "defaultDefined": true,
+          "defaultValue": "15s",
+          "required": false,
+          "requiredWhen": null,
+          "description": "Resilience4j TimeLimiter 默认超时；starter 注入最低优先级默认值，业务可覆盖。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 90
+            }
+          ],
+          "default": "15s",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 90
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "resilience4j.circuitbreaker.configs.default.sliding-window-size",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 20,
+          "required": false,
+          "requiredWhen": null,
+          "description": "Resilience4j CircuitBreaker 默认滑动窗口大小；starter 注入最低优先级默认值。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 93
+            }
+          ],
+          "default": 20,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 93
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "resilience4j.circuitbreaker.configs.default.failure-rate-threshold",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 50,
+          "required": false,
+          "requiredWhen": null,
+          "description": "Resilience4j CircuitBreaker 默认失败率阈值（%）；starter 注入最低优先级默认值。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 95
+            }
+          ],
+          "default": 50,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 95
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "resilience4j.circuitbreaker.configs.default.minimum-number-of-calls",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 10,
+          "required": false,
+          "requiredWhen": null,
+          "description": "Resilience4j CircuitBreaker 默认最小调用次数；starter 注入最低优先级默认值。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 97
+            }
+          ],
+          "default": 10,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 97
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "resilience4j.circuitbreaker.configs.default.permitted-number-of-calls-in-half-open-state",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 10,
+          "required": false,
+          "requiredWhen": null,
+          "description": "Resilience4j CircuitBreaker 半开态最大放行调用数；starter 注入最低优先级默认值。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 100
+            }
+          ],
+          "default": 10,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 100
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-cloud-core",
+          "key": "resilience4j.circuitbreaker.configs.default.wait-duration-in-open-state",
+          "type": "java.lang.String",
+          "defaultDefined": true,
+          "defaultValue": "10s",
+          "required": false,
+          "requiredWhen": null,
+          "description": "Resilience4j CircuitBreaker 打开态等待时长；starter 注入最低优先级默认值。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 102
+            }
+          ],
+          "default": "10s",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-cloud-core/src/main/java/cn/ypbin/starter/cloud/autoconfigure/FeignDefaultsEnvironmentPostProcessor.java",
+              "line": 102
+            }
+          ]
         }
       ]
     },
     "ypbin-starter-cloud-gateway": {
       "configurationProperties": [
+        {
+          "module": "ypbin-starter-cloud-gateway",
+          "key": "ypbin.gateway.access-log.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用访问日志，默认开启",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-gateway/src/main/java/cn/ypbin/starter/gateway/filter/AccessLogProperties.java",
+              "line": 46
+            }
+          ],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-gateway/src/main/java/cn/ypbin/starter/gateway/filter/AccessLogProperties.java",
+              "line": 46
+            }
+          ],
+          "group": "ypbin.gateway",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-cloud-gateway",
+          "key": "ypbin.gateway.access-log.order",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": "LOWEST_PRECEDENCE - 100",
+          "required": false,
+          "requiredWhen": null,
+          "description": "过滤器顺序（数值越小越先执行）",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-gateway/src/main/java/cn/ypbin/starter/gateway/filter/AccessLogProperties.java",
+              "line": 49
+            }
+          ],
+          "default": "LOWEST_PRECEDENCE - 100",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-cloud-gateway/src/main/java/cn/ypbin/starter/gateway/filter/AccessLogProperties.java",
+              "line": 49
+            }
+          ],
+          "group": "ypbin.gateway",
+          "deprecation": null
+        },
         {
           "module": "ypbin-starter-cloud-gateway",
           "key": "ypbin.gateway.auth.enabled",
@@ -2460,8 +2937,15 @@
           "module": "ypbin-starter-cloud-gateway",
           "key": "ypbin.gateway.auth.exclude-paths",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "/actuator/health",
+            "/actuator/health/**",
+            "/actuator/info",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "",
@@ -2471,7 +2955,14 @@
             "如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。"
           ],
           "sources": [],
-          "default": null,
+          "default": [
+            "/actuator/health",
+            "/actuator/health/**",
+            "/actuator/info",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
+          ],
           "values": [],
           "notes": [
             "如需暴露更多 actuator 端点请显式声明，建议仅放行 health/info。"
@@ -2720,16 +3211,32 @@
           "module": "ypbin-starter-cloud-gateway",
           "key": "ypbin.gateway.header-sanitize.headers",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "X-User-Id",
+            "X-User-Name",
+            "X-Tenant-Id",
+            "X-Dept-Id",
+            "X-Roles",
+            "X-Gateway-Signed",
+            "X-Internal-Token"
+          ],
           "required": false,
           "requiredWhen": null,
-          "description": "客户端不可直接传入、需由可信网关签发的请求头",
+          "description": "客户端不可直接传入、需由可信网关签发/重写的请求头",
           "allowedValues": [],
           "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
           "safetyNotes": [],
           "sources": [],
-          "default": null,
+          "default": [
+            "X-User-Id",
+            "X-User-Name",
+            "X-Tenant-Id",
+            "X-Dept-Id",
+            "X-Roles",
+            "X-Gateway-Signed",
+            "X-Internal-Token"
+          ],
           "values": [],
           "notes": [],
           "source": [],
@@ -2996,8 +3503,8 @@
           "module": "ypbin-starter-cloud-gateway",
           "key": "ypbin.gateway.rate-limit.path-prefixes",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [],
           "required": false,
           "requiredWhen": null,
           "description": "生效路径前缀（任一命中即限流；为空 = 过滤器不生效，不碰 Redis）。",
@@ -3011,7 +3518,7 @@
               "line": 45
             }
           ],
-          "default": null,
+          "default": [],
           "values": [],
           "notes": [],
           "source": [
@@ -3490,7 +3997,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2308
+              "line": 2363
             }
           ],
           "default": null,
@@ -3500,7 +4007,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2308
+              "line": 2363
             }
           ]
         }
@@ -4582,7 +5089,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2215
+              "line": 2270
             }
           ],
           "default": null,
@@ -4592,7 +5099,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2215
+              "line": 2270
             }
           ]
         },
@@ -4612,7 +5119,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2215
+              "line": 2270
             }
           ],
           "default": null,
@@ -4622,7 +5129,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2215
+              "line": 2270
             }
           ]
         },
@@ -4924,7 +5431,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2404
+              "line": 2459
             }
           ],
           "default": null,
@@ -4934,7 +5441,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2404
+              "line": 2459
             }
           ]
         },
@@ -4956,7 +5463,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2404
+              "line": 2459
             }
           ],
           "default": null,
@@ -4968,7 +5475,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2404
+              "line": 2459
             }
           ]
         },
@@ -4988,7 +5495,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2404
+              "line": 2459
             }
           ],
           "default": null,
@@ -4998,7 +5505,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2404
+              "line": 2459
             }
           ]
         }
@@ -5088,7 +5595,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2458
+              "line": 2513
             }
           ],
           "default": null,
@@ -5098,7 +5605,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2458
+              "line": 2513
             }
           ]
         },
@@ -5118,7 +5625,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2458
+              "line": 2513
             }
           ],
           "default": null,
@@ -5128,7 +5635,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2458
+              "line": 2513
             }
           ]
         }
@@ -5947,6 +6454,26 @@
         },
         {
           "module": "ypbin-starter-data",
+          "key": "ypbin.data.block-attack.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用防全表更新/删除，默认开启",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [],
+          "group": "ypbin.data",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-data",
           "key": "ypbin.data.db-type",
           "type": "com.baomidou.mybatisplus.annotation.DbType",
           "defaultDefined": true,
@@ -6067,6 +6594,26 @@
         },
         {
           "module": "ypbin-starter-data",
+          "key": "ypbin.data.optimistic-locker.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用乐观锁，默认开启",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [],
+          "group": "ypbin.data",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-data",
           "key": "ypbin.data.overflow",
           "type": "java.lang.Boolean",
           "defaultDefined": true,
@@ -6094,6 +6641,46 @@
               "line": 45
             }
           ],
+          "group": "ypbin.data",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-data",
+          "key": "ypbin.data.slow-sql.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用慢 SQL 审计，默认开启",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [],
+          "group": "ypbin.data",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-data",
+          "key": "ypbin.data.slow-sql.threshold-ms",
+          "type": "java.lang.Long",
+          "defaultDefined": true,
+          "defaultValue": 1000,
+          "required": false,
+          "requiredWhen": null,
+          "description": "阈值（毫秒），超阈值时记录 WARN，默认 1000ms",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": 1000,
+          "values": [],
+          "notes": [],
+          "source": [],
           "group": "ypbin.data",
           "deprecation": null
         }
@@ -6235,7 +6822,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 160
+              "line": 215
             }
           ],
           "default": null,
@@ -6245,7 +6832,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 160
+              "line": 215
             }
           ]
         }
@@ -6536,7 +7123,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2004
+              "line": 2059
             }
           ],
           "default": "messages",
@@ -6546,7 +7133,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 2004
+              "line": 2059
             }
           ]
         }
@@ -7453,8 +8040,13 @@
           "module": "ypbin-starter-log",
           "key": "ypbin.log.access.mask-headers",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "authorization",
+            "cookie",
+            "token",
+            "x-gateway-signed"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "敏感请求头关键字（头名小写包含即掩码值），默认掩码授权/会话相关头",
@@ -7468,7 +8060,12 @@
               "line": 40
             }
           ],
-          "default": null,
+          "default": [
+            "authorization",
+            "cookie",
+            "token",
+            "x-gateway-signed"
+          ],
           "values": [],
           "notes": [],
           "source": [
@@ -7476,6 +8073,102 @@
               "kind": "java-property",
               "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/AccessLogProperties.java",
               "line": 40
+            }
+          ],
+          "group": "ypbin.log",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-log",
+          "key": "ypbin.log.async",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否异步持久化操作日志，默认开启。",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/LogProperties.java",
+              "line": 48
+            }
+          ],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/LogProperties.java",
+              "line": 48
+            }
+          ],
+          "group": "ypbin.log",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-log",
+          "key": "ypbin.log.async-pool-size",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 2,
+          "required": false,
+          "requiredWhen": null,
+          "description": "异步落库线程数，默认 2（日志落库是 IO 密集型，少量线程即可）",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/LogProperties.java",
+              "line": 51
+            }
+          ],
+          "default": 2,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/LogProperties.java",
+              "line": 51
+            }
+          ],
+          "group": "ypbin.log",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-log",
+          "key": "ypbin.log.async-queue-capacity",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 1000,
+          "required": false,
+          "requiredWhen": null,
+          "description": "异步落库队列容量，默认 1000；队列满时回退到调用线程执行（不丢日志）",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/LogProperties.java",
+              "line": 54
+            }
+          ],
+          "default": 1000,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-log/src/main/java/cn/ypbin/starter/log/autoconfigure/LogProperties.java",
+              "line": 54
             }
           ],
           "group": "ypbin.log",
@@ -7964,7 +8657,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 62
+              "line": 65
             }
           ],
           "default": true,
@@ -7974,7 +8667,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 62
+              "line": 65
             }
           ],
           "group": "ypbin.mqtt",
@@ -7998,7 +8691,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 56
+              "line": 59
             }
           ],
           "default": true,
@@ -8010,7 +8703,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 56
+              "line": 59
             }
           ],
           "group": "ypbin.mqtt",
@@ -8096,7 +8789,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 59
+              "line": 62
             }
           ],
           "default": 1,
@@ -8106,7 +8799,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 59
+              "line": 62
             }
           ],
           "group": "ypbin.mqtt",
@@ -8160,7 +8853,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 53
+              "line": 56
             }
           ],
           "default": 60,
@@ -8170,7 +8863,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 53
+              "line": 56
             }
           ],
           "group": "ypbin.mqtt",
@@ -8192,7 +8885,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 68
+              "line": 71
             }
           ],
           "default": 10,
@@ -8202,7 +8895,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 68
+              "line": 71
             }
           ],
           "group": "ypbin.mqtt",
@@ -8224,7 +8917,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 65
+              "line": 68
             }
           ],
           "default": 30000,
@@ -8234,7 +8927,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 65
+              "line": 68
             }
           ],
           "group": "ypbin.mqtt",
@@ -8292,7 +8985,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 74
+              "line": 77
             }
           ],
           "default": null,
@@ -8302,7 +8995,39 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
-              "line": 74
+              "line": 77
+            }
+          ],
+          "group": "ypbin.mqtt",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-messaging",
+          "key": "ypbin.mqtt.time-to-wait",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 30,
+          "required": false,
+          "requiredWhen": null,
+          "description": "连接/断开等待超时（秒），默认 30；Paho 默认 -1 会无限阻塞",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
+              "line": 53
+            }
+          ],
+          "default": 30,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-messaging/src/main/java/cn/ypbin/starter/messaging/mqtt/MqttProperties.java",
+              "line": 53
             }
           ],
           "group": "ypbin.mqtt",
@@ -8437,6 +9162,46 @@
               "line": 35
             }
           ],
+          "group": "ypbin.sse",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-messaging",
+          "key": "ypbin.sse.event-store.capacity-per-audience",
+          "type": "java.lang.Integer",
+          "defaultDefined": true,
+          "defaultValue": 100,
+          "required": false,
+          "requiredWhen": null,
+          "description": "每个扇出目标（audience）保留的最近事件条数，超出即淘汰最旧一条。它同时决定『一次断线最多能补回多少条』与内存上限，调大前先估算 在线目标数 × 条数 × 单条载荷。",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": 100,
+          "values": [],
+          "notes": [],
+          "source": [],
+          "group": "ypbin.sse",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-messaging",
+          "key": "ypbin.sse.event-store.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用断线补推事件缓冲：开启后定向推送的事件会带上单调递增的事件 ID 并留在内存，客户端带 Last-Event-ID 重连时按 id 顺序补发积压事件。关闭即不做补推（断线期间的事件丢弃），实时推送行为不变。",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [],
           "group": "ypbin.sse",
           "deprecation": null
         },
@@ -8972,7 +9737,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 1702
+              "line": 1757
             }
           ],
           "default": null,
@@ -8982,7 +9747,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 1702
+              "line": 1757
             }
           ]
         }
@@ -9676,8 +10441,8 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.excludes",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [],
           "required": false,
           "requiredWhen": null,
           "description": "放行路径（无需登录即可访问），支持 Ant 风格",
@@ -9691,7 +10456,7 @@
               "line": 65
             }
           ],
-          "default": null,
+          "default": [],
           "values": [],
           "notes": [],
           "source": [
@@ -9746,8 +10511,8 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.identity.trusted-source-header",
           "type": "java.lang.String",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": "X-Gateway-Signed",
           "required": false,
           "requiredWhen": null,
           "description": "身份头来源标记头名（由可信网关在清洗外部身份头后签发）。",
@@ -9761,7 +10526,7 @@
               "line": 46
             }
           ],
-          "default": null,
+          "default": "X-Gateway-Signed",
           "values": [],
           "notes": [],
           "source": [
@@ -9810,8 +10575,10 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.includes",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "/**"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "拦截路径，默认拦截全部",
@@ -9825,7 +10592,9 @@
               "line": 62
             }
           ],
-          "default": null,
+          "default": [
+            "/**"
+          ],
           "values": [],
           "notes": [],
           "source": [
@@ -9942,7 +10711,7 @@
           "defaultValue": "X-Internal-Token",
           "required": false,
           "requiredWhen": null,
-          "description": "凭证请求头名，默认 {@value #DEFAULT_HEADER_NAME}（改动需与携带侧同步）",
+          "description": "凭证请求头名，默认 #DEFAULT_HEADER_NAME（改动需与携带侧同步）",
           "allowedValues": [],
           "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
           "safetyNotes": [],
@@ -10098,8 +10867,11 @@
           "module": "ypbin-starter-security",
           "key": "ypbin.security.management.public-paths",
           "type": "java.util.List<java.lang.String>",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": [
+            "/health",
+            "/info"
+          ],
           "required": false,
           "requiredWhen": null,
           "description": "放行的公开端点（相对 #basePath 的路径，支持 Ant 风格），默认放行 health/info——这两个端点是有意公开的（可用性探针），不得误伤。",
@@ -10113,7 +10885,10 @@
               "line": 58
             }
           ],
-          "default": null,
+          "default": [
+            "/health",
+            "/info"
+          ],
           "values": [],
           "notes": [],
           "source": [
@@ -10716,7 +11491,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 412
+              "line": 467
             }
           ],
           "default": 2592000,
@@ -10726,7 +11501,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 412
+              "line": 467
             }
           ]
         },
@@ -10746,7 +11521,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 412
+              "line": 467
             }
           ],
           "default": 1800,
@@ -10756,7 +11531,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 412
+              "line": 467
             }
           ]
         },
@@ -10776,7 +11551,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 412
+              "line": 467
             }
           ],
           "default": true,
@@ -10786,7 +11561,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 412
+              "line": 467
             }
           ]
         }
@@ -11739,8 +12514,8 @@
           "module": "ypbin-starter-storage",
           "key": "ypbin.storage.max-file-size",
           "type": "java.lang.Long",
-          "defaultDefined": false,
-          "defaultValue": null,
+          "defaultDefined": true,
+          "defaultValue": 104857600,
           "required": false,
           "requiredWhen": null,
           "description": "单次上传默认最大字节数，默认 100MB；-1 表示不限制",
@@ -11754,7 +12529,7 @@
               "line": 50
             }
           ],
-          "default": null,
+          "default": 104857600,
           "values": [],
           "notes": [],
           "source": [
@@ -11933,6 +12708,102 @@
         },
         {
           "module": "ypbin-starter-storage",
+          "key": "ypbin.storage.local[].allowed-extensions",
+          "type": "List<String>",
+          "defaultDefined": true,
+          "defaultValue": "new ArrayList<>()",
+          "required": false,
+          "requiredWhen": null,
+          "description": "允许上传的扩展名白名单（小写、不含点，如 {@code png}）。 <p>非空时<b>只放行</b>列出的扩展名（白名单优先于黑名单，无扩展名的文件同样被拒绝）； 为空时退回黑名单模式，内置拒绝可执行/脚本后缀。</p> /",
+          "allowedValues": [],
+          "enablement": "作为ypbin.storage.local 列表元素的字段配置。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
+              "line": 133
+            }
+          ],
+          "default": "new ArrayList<>()",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
+              "line": 133
+            }
+          ],
+          "group": "ypbin.storage",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-storage",
+          "key": "ypbin.storage.local[].blocked-extensions",
+          "type": "List<String>",
+          "defaultDefined": true,
+          "defaultValue": "new ArrayList<>()",
+          "required": false,
+          "requiredWhen": null,
+          "description": "额外拒绝的扩展名黑名单（小写、不含点）。 <p>语义是<b>追加</b>到内置拒绝集合（{@code jsp}/{@code php}/{@code sh}/{@code exe} 等）， 不能借此放行内置项；确需上传此类文件时用 {@link #allowedExtensions} 显式白名单。</p> /",
+          "allowedValues": [],
+          "enablement": "作为ypbin.storage.local 列表元素的字段配置。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
+              "line": 141
+            }
+          ],
+          "default": "new ArrayList<>()",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
+              "line": 141
+            }
+          ],
+          "group": "ypbin.storage",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-storage",
+          "key": "ypbin.storage.local[].tmp-dir",
+          "type": "String",
+          "defaultDefined": true,
+          "defaultValue": "\"\"",
+          "required": false,
+          "requiredWhen": null,
+          "description": "上传临时文件目录；为空表示与目标文件同目录（同一文件系统，移入为原子操作）。 <p>指向独立挂载点（如内存盘）时临时目录与存储根目录可能不在同一文件系统， 此时策略会自动回退为「复制到目标目录 + 原子改名」并输出 WARN，不会留下残缺文件。</p> /",
+          "allowedValues": [],
+          "enablement": "作为ypbin.storage.local 列表元素的字段配置。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
+              "line": 149
+            }
+          ],
+          "default": "\"\"",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
+              "line": 149
+            }
+          ],
+          "group": "ypbin.storage",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-storage",
           "key": "ypbin.storage.oss[].platform",
           "type": "String",
           "defaultDefined": false,
@@ -11947,7 +12818,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 172
+              "line": 220
             }
           ],
           "default": null,
@@ -11957,7 +12828,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 172
+              "line": 220
             }
           ],
           "group": "ypbin.storage",
@@ -11979,7 +12850,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 175
+              "line": 223
             }
           ],
           "default": "true",
@@ -11989,7 +12860,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 175
+              "line": 223
             }
           ],
           "group": "ypbin.storage",
@@ -12011,7 +12882,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 178
+              "line": 226
             }
           ],
           "default": null,
@@ -12021,7 +12892,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 178
+              "line": 226
             }
           ],
           "group": "ypbin.storage",
@@ -12043,7 +12914,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 181
+              "line": 229
             }
           ],
           "default": "\"us-east-1\"",
@@ -12053,7 +12924,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 181
+              "line": 229
             }
           ],
           "group": "ypbin.storage",
@@ -12078,7 +12949,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 184
+              "line": 232
             }
           ],
           "default": null,
@@ -12091,7 +12962,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 184
+              "line": 232
             }
           ],
           "group": "ypbin.storage",
@@ -12116,7 +12987,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 187
+              "line": 235
             }
           ],
           "default": null,
@@ -12129,7 +13000,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 187
+              "line": 235
             }
           ],
           "group": "ypbin.storage",
@@ -12151,7 +13022,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 190
+              "line": 238
             }
           ],
           "default": null,
@@ -12161,7 +13032,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 190
+              "line": 238
             }
           ],
           "group": "ypbin.storage",
@@ -12183,7 +13054,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 193
+              "line": 241
             }
           ],
           "default": "true",
@@ -12193,7 +13064,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 193
+              "line": 241
             }
           ],
           "group": "ypbin.storage",
@@ -12215,7 +13086,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 196
+              "line": 244
             }
           ],
           "default": "\"\"",
@@ -12225,7 +13096,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 196
+              "line": 244
             }
           ],
           "group": "ypbin.storage",
@@ -12247,7 +13118,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 199
+              "line": 247
             }
           ],
           "default": "30",
@@ -12257,7 +13128,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 199
+              "line": 247
             }
           ],
           "group": "ypbin.storage",
@@ -12279,7 +13150,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 202
+              "line": 250
             }
           ],
           "default": "10",
@@ -12289,7 +13160,7 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-storage/src/main/java/cn/ypbin/starter/storage/autoconfigure/StorageProperties.java",
-              "line": 202
+              "line": 250
             }
           ],
           "group": "ypbin.storage",
@@ -12313,7 +13184,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 847
+              "line": 902
             }
           ],
           "default": null,
@@ -12323,7 +13194,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 847
+              "line": 902
             }
           ]
         },
@@ -12343,7 +13214,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 847
+              "line": 902
             }
           ],
           "default": null,
@@ -12353,7 +13224,7 @@
             {
               "kind": "spring-standard-or-third-party",
               "path": "docs/MODULES.md",
-              "line": 847
+              "line": 902
             }
           ]
         }
@@ -13417,7 +14288,7 @@
             {
               "kind": "conditional-on-property",
               "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/WebAutoConfiguration.java",
-              "line": 95
+              "line": 104
             }
           ],
           "default": "true",
@@ -13429,7 +14300,7 @@
             {
               "kind": "conditional-on-property",
               "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/WebAutoConfiguration.java",
-              "line": 95
+              "line": 104
             }
           ],
           "group": "ypbin.web",
@@ -13729,6 +14600,174 @@
         },
         {
           "module": "ypbin-starter-web",
+          "key": "ypbin.web.request-id.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用请求 ID 与 MDC 关联，默认开启",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/RequestIdMdcProperties.java",
+              "line": 32
+            }
+          ],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/RequestIdMdcProperties.java",
+              "line": 32
+            }
+          ],
+          "group": "ypbin.web",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-web",
+          "key": "ypbin.web.request-id.header-name",
+          "type": "java.lang.String",
+          "defaultDefined": true,
+          "defaultValue": "X-Request-Id",
+          "required": false,
+          "requiredWhen": null,
+          "description": "请求头名称，默认 X-Request-Id",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/RequestIdMdcProperties.java",
+              "line": 35
+            }
+          ],
+          "default": "X-Request-Id",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/RequestIdMdcProperties.java",
+              "line": 35
+            }
+          ],
+          "group": "ypbin.web",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-web",
+          "key": "ypbin.web.request-id.mdc-key",
+          "type": "java.lang.String",
+          "defaultDefined": true,
+          "defaultValue": "requestId",
+          "required": false,
+          "requiredWhen": null,
+          "description": "写入 MDC 的键名，默认 requestId",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/RequestIdMdcProperties.java",
+              "line": 38
+            }
+          ],
+          "default": "requestId",
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/RequestIdMdcProperties.java",
+              "line": 38
+            }
+          ],
+          "group": "ypbin.web",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-web",
+          "key": "ypbin.web.security-headers.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "是否启用安全响应头过滤器，默认开启",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/SecurityHeadersProperties.java",
+              "line": 70
+            }
+          ],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/SecurityHeadersProperties.java",
+              "line": 70
+            }
+          ],
+          "group": "ypbin.web",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-web",
+          "key": "ypbin.web.security-headers.headers",
+          "type": "java.util.Map<java.lang.String,java.lang.String>",
+          "defaultDefined": true,
+          "defaultValue": [
+            "X-Content-Type-Options=nosniff",
+            "X-Frame-Options=SAMEORIGIN",
+            "Referrer-Policy=strict-origin-when-cross-origin"
+          ],
+          "required": false,
+          "requiredWhen": null,
+          "description": "头名 → 头值；值为空字符串表示不注入该头",
+          "allowedValues": [],
+          "enablement": "绑定后由对应模块读取；模块还需满足类路径和自动装配条件。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/SecurityHeadersProperties.java",
+              "line": 73
+            }
+          ],
+          "default": [
+            "X-Content-Type-Options=nosniff",
+            "X-Frame-Options=SAMEORIGIN",
+            "Referrer-Policy=strict-origin-when-cross-origin"
+          ],
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "java-property",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/SecurityHeadersProperties.java",
+              "line": 73
+            }
+          ],
+          "group": "ypbin.web",
+          "deprecation": null
+        },
+        {
+          "module": "ypbin-starter-web",
           "key": "ypbin.web.xss.enabled",
           "type": "java.lang.Boolean",
           "defaultDefined": true,
@@ -13850,6 +14889,36 @@
               "kind": "spring-standard-or-third-party",
               "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/WebDefaultsEnvironmentPostProcessor.java",
               "line": 50
+            }
+          ]
+        },
+        {
+          "module": "ypbin-starter-web",
+          "key": "spring.threads.virtual.enabled",
+          "type": "java.lang.Boolean",
+          "defaultDefined": true,
+          "defaultValue": true,
+          "required": false,
+          "requiredWhen": null,
+          "description": "JDK 21 虚拟线程开关；starter 以最低优先级默认开启，让 Tomcat 请求处理使用虚拟线程。",
+          "allowedValues": [],
+          "enablement": "由宿主 Spring/第三方组件读取；starter 可能注入低优先级默认值。",
+          "safetyNotes": [],
+          "sources": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/WebDefaultsEnvironmentPostProcessor.java",
+              "line": 55
+            }
+          ],
+          "default": true,
+          "values": [],
+          "notes": [],
+          "source": [
+            {
+              "kind": "spring-standard-or-third-party",
+              "path": "ypbin-starter-web/src/main/java/cn/ypbin/starter/web/autoconfigure/WebDefaultsEnvironmentPostProcessor.java",
+              "line": 55
             }
           ]
         }
@@ -14036,10 +15105,10 @@
           "key": "ypbin.xxl-job.glue-enabled",
           "type": "java.lang.Boolean",
           "defaultDefined": true,
-          "defaultValue": true,
+          "defaultValue": false,
           "required": false,
           "requiredWhen": null,
-          "description": "是否启用 GLUE（非 BEAN）模式任务（3.5.0 新增，执行器维度；默认 true）。",
+          "description": "是否启用 GLUE（非 BEAN）模式任务（3.5.0 新增，执行器维度；**默认关闭**）。",
           "allowedValues": [],
           "enablement": "绑定后由对应模块读取；模块需满足类路径和自动装配条件。",
           "safetyNotes": [],
@@ -14047,17 +15116,17 @@
             {
               "kind": "java-property",
               "path": "ypbin-starter-xxljob/src/main/java/cn/ypbin/starter/xxljob/autoconfigure/XxlJobProperties.java",
-              "line": 89
+              "line": 92
             }
           ],
-          "default": true,
+          "default": false,
           "values": [],
           "notes": [],
           "source": [
             {
               "kind": "java-property",
               "path": "ypbin-starter-xxljob/src/main/java/cn/ypbin/starter/xxljob/autoconfigure/XxlJobProperties.java",
-              "line": 89
+              "line": 92
             }
           ],
           "group": "ypbin.xxl-job",
@@ -14214,7 +15283,7 @@
             {
               "kind": "conditional-on-property",
               "path": "ypbin-starter-extension-datapermission/src/main/java/cn/ypbin/starter/datapermission/autoconfigure/DataPermissionAutoConfiguration.java",
-              "line": 54
+              "line": 55
             }
           ],
           "default": null,
@@ -14226,7 +15295,7 @@
             {
               "kind": "conditional-on-property",
               "path": "ypbin-starter-extension-datapermission/src/main/java/cn/ypbin/starter/datapermission/autoconfigure/DataPermissionAutoConfiguration.java",
-              "line": 54
+              "line": 55
             }
           ],
           "group": "ypbin.data-permission",

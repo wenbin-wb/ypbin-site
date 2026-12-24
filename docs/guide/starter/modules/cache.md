@@ -25,6 +25,17 @@ long pv = CacheUtils.increment("page:pv", 1);
 
 > Spring 组件仍应优先直接注入 `CacheService`，语义更清晰、更易测试；`CacheUtils` 仅用于拿不到注入的场景。
 
+**SCAN 前缀清理与批量读写（4.6.0）**
+
+- `deleteByPrefix(prefix)`：使用 Redis `SCAN` 游标分批删除，不用阻塞式的 `KEYS`；前缀按字面匹配（内部转义通配符），空前缀或 `null` 直接拒绝。扫描步长由 `ypbin.cache.batch-delete.scan-count` 控制（默认 200）。
+- `batchGet(keys, type)` / `batchSet(entries, ttl)`：通过 pipeline 在单次往返内批量读写；`batchGet` 只返回命中的键（未命中或空值哨兵不出现在结果中），`batchSet` 的 `ttl` 为 `null` 表示永不过期。
+
+```java
+long deleted = cacheService.deleteByPrefix("user:");
+Map<String, User> hit = cacheService.batchGet(List.of("user:1", "user:2"), User.class);
+cacheService.batchSet(Map.of("user:1", user), Duration.ofMinutes(30));
+```
+
 **缓存旁路 + 三重保护** `getOrLoad`：未命中自动回源并回填，内置防击穿/防穿透/防雪崩：
 
 ```java

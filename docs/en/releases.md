@@ -17,6 +17,15 @@ description: Version status of the three ypbin products and the ypbin-starter re
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| v4.6.0 | 2026-12-22 | Data/CRUD hardening (block-attack, optimistic lock, slow-SQL audit, transaction-after-commit, unique check, batch delete/status endpoints), cache SCAN prefix delete and pipeline batch read/write, `StateMachine`, message template renderer, SSE Last-Event-ID replay, gateway access log, web request-id MDC and security headers, `BeanDiffUtils`; constant-time Feign token compare and AI property binding fixes |
+| v4.5.0 | 2026-12-22 | Security and boundary fixes: unified path normalization for management endpoints/sign/blocklist/gateway, tenant/data-permission/cache/scheduling/storage/SSE fixes; `ypbin.ai.enabled` umbrella switch covers all AI modules; `ypbin.xxl-job.glue-enabled` defaults to `false`; `ypbin.mqtt.time-to-wait` added |
+| v4.4.1 | 2026-11-07 | Tenant INSERT compatibility fix: explicit `tenant_id` equal to the current context is preserved, unequal values are still rejected |
+| v4.4.0 | 2026-11-06 | Client IP resolution (`ClientIpResolver`), trusted-proxy settings, access-blocklist decoupling, error-code and AI timeout fixes (#140–#162) |
+| v4.3.0 | 2026-11-05 | Access blocklist with auto-ban (`ypbin.security.blocklist`), zero-config local storage source, 13 fixes and conventions (#128–#139, #113) |
+| v4.2.1 | 2026-10-20 | Fix startup OOM in `BaseEnum` zero-hit diagnostic scan (bounded scan, skip third-party classes, `ypbin.data.base-enum.empty-scan-diagnostic`) |
+| v4.2.0 | 2026-10-20 | Backports from admin/iot: cache `getOrLoad` overload without `Class`, `KeyedWarnThrottled`, clock constructor for `WarnThrottled`; backwards compatible |
+| v4.1.0 | 2026-10-19 | Remote log/track ingest SPIs, issues #100–#107 and tech-debt cleanup; backwards compatible |
+| v4.0.0 | 2026-10-17 | Breaking release (cache/messaging/tools): `DistributedLockAspect` constructor, `LockService#renew`, `SseFanoutSubscriber` constructor/codec ownership, `MultiLevelCacheAutoConfiguration#cacheService` signature; see upstream CHANGELOG for migration steps |
 | v3.1.0 | 2026-09-14 | Engineering governance and hardening: null-safety analysis covers every module, log-injection guard added, CodeQL alerts reduced to zero; dependency baseline refreshed (Testcontainers 2.0, Error Prone 2.50, NullAway 0.14) |
 | v3.0.0 | 2026-09-13 | Platform baseline: JDK 21 + Spring Boot 4.1 + Jackson 3 (Jackson 2 removed from the runtime); tenant isolation fails closed, gateway auth exclusions narrowed, Feign timeouts injected by default, project generator and test harness added |
 | v2.2.1 | 2026-09-07 | SSE subscription/`userId` resolution accepts the gateway identity-header form — the microservice downstream real-time push can subscribe again |

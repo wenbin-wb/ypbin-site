@@ -1,6 +1,6 @@
 ---
 title: ypbin-starter
-description: A modular Spring Boot capability collection on Java 21 and Spring Boot 4.1, published to Maven Central under Apache 2.0.
+description: A modular Spring Boot capability collection on Java 21 and Spring Boot 4.2, published to Maven Central under Apache 2.0.
 ---
 
 # ypbin-starter
@@ -12,7 +12,7 @@ ypbin-starter is a capability collection for Spring Boot. Cross-cutting concerns
 ## Verified scope
 
 - Java baseline is **21**. The previous stable line (3.0.0) shares that baseline; earlier lines (1.3.0 and before) ran on Java 17 with Spring Boot 3.5.
-- Current runtime baseline: **Spring Boot 4.1.x**.
+- Current runtime baseline: **Spring Boot 4.2.x**.
 - Licensed under **Apache License 2.0** and published to **Maven Central**.
 - Current stable version and the full release history are tracked on the [Release status](/en/releases) page.
 - Facts on this page are verified against the upstream repository root configuration and changelog.
@@ -23,7 +23,7 @@ When several Spring Boot services keep re-implementing unified responses, except
 
 ## Module layers
 
-Modules are grouped by dependency direction: an upper layer may depend on lower ones, while the foundation layer never depends upward on extensions or microservice layers. The full set maps one-to-one onto the modules of the root aggregator POM — **36 modules** in total.
+Modules are grouped by dependency direction: an upper layer may depend on lower ones, while the foundation layer never depends upward on extensions or microservice layers. The modules map onto the modules of the root aggregator POM; see the [Starter module overview](/guide/starter/modules/) for the full list (Chinese docs available).
 
 | Layer | Modules | Role |
 | --- | --- | --- |
