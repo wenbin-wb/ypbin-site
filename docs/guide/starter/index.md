@@ -11,7 +11,7 @@ description: 使用 Java 21 和 Maven 接入 ypbin-starter v@STARTER_VERSION@。
 
 - JDK 21
 - Maven 3.9 或更高版本
-- Spring Boot 4.1.x 兼容项目
+- Spring Boot 4.2.x 兼容项目
 
 ## 导入 BOM
 
@@ -29,7 +29,7 @@ description: 使用 Java 21 和 Maven 接入 ypbin-starter v@STARTER_VERSION@。
 </dependencyManagement>
 ```
 
-本页对应稳定版 `@STARTER_VERSION@`（Java 21 / Spring Boot 4.1.x 基线）。
+本页对应稳定版 `@STARTER_VERSION@`（Java 21 / Spring Boot 4.2.x 基线）。
 
 ## 引入能力模块
 
@@ -58,4 +58,4 @@ Starter 共 38 个 Maven 模块。每个模块的总开关、嵌套属性、默�
 
 ## 版本选择
 
-生产项目使用稳定版 `@STARTER_VERSION@`（Java 21 / Spring Boot 4.1.x）。历史稳定版 `1.3.0`（Java 17 / Spring Boot 3.5 基线）仍可接入，依赖坐标写法相同、仅版本号不同。
+生产项目使用稳定版 `@STARTER_VERSION@`（Java 21 / Spring Boot 4.2.x）。历史稳定版 `1.3.0`（Java 17 / Spring Boot 3.5 基线）仍可接入，依赖坐标写法相同、仅版本号不同。

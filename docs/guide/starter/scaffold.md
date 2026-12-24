@@ -153,7 +153,7 @@ java -jar target/benchmarks.jar -f 1 -wi 2 -i 3 -r 1s -w 1s       # 快速冒烟
 节点规模放大 10 倍、耗时放大 11.1 倍 ≈ 线性，印证 `TreeUtils.build` 的 O(n) 声明（若退化为 O(n²) 应约 100 倍）。快速冒烟档误差较大，做严肃对比请用完整运行。
 :::
 
-## 与 Spring Boot 4.1 / Spring Framework 7 的写法对齐
+## 与 Spring Boot 4.x / Spring Framework 7 的写法对齐
 
 脚手架默认按新基线写法生成，避免接入方从旧教程抄到已废弃的 API：
 

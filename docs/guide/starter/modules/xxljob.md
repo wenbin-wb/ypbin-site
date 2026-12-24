@@ -38,6 +38,6 @@ public class NoticePublishJob {
 - `admin-addresses` / `appname` 缺失时**启动即抛错**暴露配置错误（连不上调度中心等于任务静默不跑，禁止静默降级）；
 - 执行器端口需与 xxl-job-admin 网络可达（容器部署时同 compose 或经宿主机映射）。
 
-**依赖与兼容**：xxl-job-core 3.4.2 无 `javax` 依赖、通讯走内嵌 Netty，兼容 Spring Boot 4.1 / JDK 21。
+**依赖与兼容**：xxl-job-core 3.4.2 无 `javax` 依赖、通讯走内嵌 Netty，兼容 Spring Boot 4.1+ / JDK 21。
 
 **配置项参考**：见 [Starter 配置参考](/guide/config/starter) 的 `ypbin.xxl-job.*`。

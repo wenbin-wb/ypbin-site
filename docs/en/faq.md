@@ -20,7 +20,7 @@ The live channel of every product is on the [Release status](/en/releases) page.
 
 | Product | Environment |
 |------|------|
-| ypbin-starter | Java 21 + Maven (Spring Boot 4.1.x) |
+| ypbin-starter | Java 21 + Maven (Spring Boot 4.2.x) |
 | ypbin-admin | Java 21 + MySQL + Redis |
 | ypbin-admin-ui | Node 22.18+ + pnpm 11 |
 
