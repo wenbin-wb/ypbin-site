@@ -64,7 +64,7 @@ public class MyModelConfigResolver implements AiModelConfigResolver {
 
 | 配置项 | 默认值 | 说明 |
 |---|---|---|
-| `ypbin.ai.enabled` | true | 模块总开关 |
+| `ypbin.ai.enabled` | true | 伞开关：关闭后 chat / rag / vector-store / memory / tool 及流式用量告警自动装配全部停用 |
 | `ypbin.ai.chat.enabled` | true | 对话能力开关 |
 | `ypbin.ai.chat.default-system-prompt` | 你是一个专业的企业级 AI 助手… | 默认系统提示词（支持 `{username}`、`{tenantName}` 占位符） |
 | `ypbin.ai.chat.rag-enabled` | false | 普通对话是否附加全局 RAG（需 `ypbin.ai.rag.enabled=true`） |
@@ -75,6 +75,8 @@ public class MyModelConfigResolver implements AiModelConfigResolver {
 | `ypbin.ai.rag.top-k` | 5 | 检索条数 |
 | `ypbin.ai.rag.similarity-threshold` | 0.7 | 相似度阈值 |
 | `ypbin.ai.rag.max-context-length` | 8000 | 检索上下文最大字符数 |
+
+> `ypbin.ai.enabled` 是伞开关：设为 `false` 后即使子开关显式为 `true`，chat / rag / vector-store / memory / tool 及流式用量告警也不会装配；`ypbin.ai.chat.enabled`、`ypbin.ai.rag.enabled` 等子开关只能在此基础上继续收窄。
 
 > 历史消息窗口统一由 `ypbin.ai.memory.window-size` 控制，`AiChatProperties` 不存在 `window-size` 字段，`ypbin.ai.chat.window-size` 是死键不会生效（见 application.yml 注释与 `AiChatProperties` 源码）。
 >
@@ -104,7 +106,7 @@ ypbin:
 
 ## 用户提交 URL 的 SSRF 防护
 
-知识库从 URL / sitemap / RSS 导入时，目标是**用户可控的外部地址**，必须按不可信输入处理。推荐直接复用 Spring Boot 4.1 内置的 `InetAddressFilter`（`spring-boot-http-client`），它由框架维护完整的特殊用途网段清单，比自行枚举更全面且随版本更新：
+知识库从 URL / sitemap / RSS 导入时，目标是**用户可控的外部地址**，必须按不可信输入处理。推荐直接复用 Spring Boot 4.1+ 内置的 `InetAddressFilter`（`spring-boot-http-client`），它由框架维护完整的特殊用途网段清单，比自行枚举更全面且随版本更新：
 
 ```java
 /** 仅放行公网可路由地址；其余（环回、链路本地、私网、CGNAT、组播、文档/基准测试保留段）一律拦截 */

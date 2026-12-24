@@ -15,6 +15,73 @@ description: ypbin 三个产品的版本状态与 ypbin-starter 版本历史。
 
 ## ypbin-starter 版本历史
 
+### v4.6.0 — 2026-12-22
+
+**新增能力**
+
+- **数据访问与 CRUD（#255）**：`ypbin-starter-data` 默认启用防全表更新/删除（`BlockAttackInnerInterceptor`）、乐观锁（`OptimisticLockerInnerInterceptor`，实体字段标注 `@Version`）与慢 SQL 审计（`ypbin.data.slow-sql.threshold-ms` 默认 1000，可选上报 `ypbin.data.sql.slow` 指标），并提供 `TransactionAfterCommit` 事务提交后执行器；`ypbin-starter-extension-crud` 新增 `BaseService#checkUnique(...)` 判重模板、`CRUD DELETE /batch`（单批最多 200 条）与 `PATCH /{id}/status`。
+- **缓存与工具（#257）**：`CacheService` 新增基于 `SCAN` 游标的 `deleteByPrefix` 与 pipeline 批量读写 `batchGet`/`batchSet`（`ypbin.cache.batch-delete.scan-count` 默认 200）；`ypbin-starter-tools` 新增轻量有限状态机 `StateMachine<S,E>`。
+- **消息与网关（#258）**：`MessageTemplateRenderer` 支持 `{key}` 占位符与 HTML 转义；SSE 支持 `Last-Event-ID` 断线补推与内存事件缓冲（`ypbin.sse.event-store.*`）；网关新增 `AccessLogGlobalFilter`（`ypbin.gateway.access-log.*`）。
+- **Web 与核心（#256）**：单体 Web 新增 `RequestIdMdcFilter`（`ypbin.web.request-id.*`，默认开启）与 `SecurityHeadersFilter`（`ypbin.web.security-headers.*`，默认注入 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy: strict-origin-when-cross-origin`）；`BeanDiffUtils.diff(...)` 提供对象差异对比。
+
+**修复**
+
+- **安全与装配（#263）**：`FeignHeaderInterceptor` 可信来源标记比较改为 `MessageDigest.isEqual` 常量时间比较；`AiVectorStoreAutoConfiguration` 补绑 `AiProperties`；补齐 AI 伞开关与 XXL-JOB 显式 `glue-enabled=true` 的绑定用例。
+
+### v4.5.0 — 2026-12-22
+
+**安全与边界修复**
+
+- **路径归一化（#247）**：新增 `PathNormalizer` 统一解码、折叠点段、剥离矩阵参数；`ManagementEndpointGuard`、`SignInterceptor`、`BlocklistMatcher` 与网关认证/头清洗统一使用归一化路径，不可信路径 fail-closed。
+- **数据层**：修复租户 `INSERT ... ON DUPLICATE KEY UPDATE` 改写租户列、数据权限对 `INSERT ... SELECT` 漏过滤等问题；鉴权切面注解优先级与 fail-closed 修复。
+- **缓存、任务、存储与消息**：修复缓存失效广播/监听冲突、`CronTrigger` 实际排期漂移、存储路径校验、SSE 断线资源回收、解密边界等问题。
+- **自动装配与门禁**：补齐 `LayeringRulesTest`、Windows 路径过滤与诊断端点口径；`ypbin.ai.enabled` 伞开关覆盖全部 AI 子模块；`ypbin.xxl-job.glue-enabled` 默认值由 `true` 改为 `false`（GLUE 模式默认关闭，需显式开启）。
+- **配置项**：新增 `ypbin.mqtt.time-to-wait`（默认 30 秒）；网关 `header-sanitize.headers` 默认加入 `X-Gateway-Signed` / `X-Internal-Token`。
+
+### v4.4.1 — 2026-11-07
+
+**修复**
+
+- **租户 INSERT 兼容性**：修复 4.4.0 中显式 `tenant_id` 与当前上下文一致的 INSERT 被追加同名列导致 `Column 'tenant_id' specified twice` 的问题；显式值与上下文不等的写入仍 fail-closed 拒绝。
+
+### v4.4.0 — 2026-11-06
+
+**新增与修复**
+
+- 收口 #140–#162 的审查修复，补齐测试与门禁；新增 `ClientIpResolver` 自动配置并解耦黑名单总开关、`WebRequestUtils.clientIp(ClientIpResolver)`、可信代理配置 `ypbin.tools.trusted-proxies` / `ypbin.sign.trusted-proxies`，完善客户端 IP 解析、访问黑名单、对外错误码与 AI 超时处理。
+
+### v4.3.0 — 2026-11-05
+
+**新增能力**
+
+- 新增访问黑名单与自动封禁（`ypbin.security.blocklist`，按 IP/CIDR、User-Agent、路径前缀拦截并在窗口内累计违规自动封禁，支持 Redis 共享状态）；补齐存储零配置本地源，并收口 #128–#139、#113 共 13 项修复与规范项。
+
+### v4.2.1 — 2026-10-20
+
+**修复**
+
+- 修复 `BaseEnum` 零命中诊断在低内存宿主下的启动期 OOM：`BaseEnumScanner#scanAll()` 增加资源上界、跳过第三方类名前缀，并新增 `ypbin.data.base-enum.empty-scan-diagnostic` 开关（默认开启）。
+
+### v4.2.0 — 2026-10-20
+
+**反哺能力**
+
+- 从 `ypbin-admin` / `ypbin-iot` 上收通用能力：缓存 `getOrLoad` 增加无需 `Class` 参数的重载、`KeyedWarnThrottled` 按键分桶 WARN 节流与 `WarnThrottled` 时钟构造器公开等；全部向后兼容。
+
+### v4.1.0 — 2026-10-19
+
+**新增与修复**
+
+- 收口业务代码审查的 6 个 issue 与 3 项技术债：新增 `RemoteLogIngestClient` / `RemoteTrackIngestClient` 窄 SPI 下沉跨服务日志与埋点上报，修复日志/埋点默认实现顺序、空值语义与安全默认值等问题；全部向后兼容。
+
+### v4.0.0 — 2026-10-17
+
+**⚠️ 破坏性变更与迁移**
+
+- **`ypbin-starter-tools`**：`DistributedLockAspect` 构造器由 1 参改为 2 参（新增 `LockRenewalScheduler`）；`LockService` 新增抽象方法 `renew(key, owner, ttl)`，第三方实现须补齐（不支持续期可返回 `false`）。
+- **`ypbin-starter-messaging`**：`SseFanoutSubscriber` 构造器由 3 参改为 2 参，codec 统一从 `SseEmitterManager#getCodec()` 获取；`getCodec()` 改为 `final`，自定义 codec 需注册 `SseFanoutCodec` Bean 或构造期注入。
+- **`ypbin-starter-cache`**：`MultiLevelCacheAutoConfiguration#cacheService(...)` 新增 `ObjectProvider<CacheMetricsRecorder>` 参数，覆盖该 Bean 的宿主需同步签名（或改为自定义 `MultiLevelCacheService` Bean）。
+
 ### v3.1.0 — 2026-09-14
 
 **工程治理与安全加固**：空值语义静态检查覆盖全部模块，日志注入与静态扫描告警清零。共 39 个模块（37 个发布模块 + 2 个不发布模块）。

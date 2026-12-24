@@ -17,7 +17,7 @@ description: 网关通用横切能力 模块能力说明与配置参考。
 **核心能力**（默认开启）：
 
 - **请求 ID 透传**：入口生成/复用 `X-Request-Id`，写入响应头，与 cloud-core 配合贯穿调用链。
-- **身份头清洗**：默认移除客户端传入的 `X-User-Id` / `X-Tenant-Id` / `X-Dept-Id` / `X-Roles`，防身份伪造。
+- **身份头清洗**：默认移除客户端传入的 `X-User-Id` / `X-User-Name` / `X-Tenant-Id` / `X-Dept-Id` / `X-Roles`，以及内部凭证头 `X-Gateway-Signed` / `X-Internal-Token`，防身份伪造。可在 `ypbin.gateway.header-sanitize.headers` 覆盖名单、用 `enabled=false` 关闭。
 - **全局异常 JSON 响应**：Gateway 异常统一转为 `R` JSON（HTTP 200），与 Servlet 全局异常保持风格一致。
 - **WebFlux CORS**：与 Servlet CorsFilter 独立，`ypbin.gateway.cors` 前缀单独配置。
 
@@ -48,7 +48,11 @@ public class JwtAuthProvider implements GatewayAuthProvider {
 }
 ```
 
-**入口身份头清洗**：`HeaderSanitizeGlobalFilter` 以最高优先级移除客户端传入的身份类请求头（`X-User-Id` / `X-Tenant-Id` / `X-Roles` 等），仅由认证提供者签发可信版本，防止调用方伪造身份被下游误信。
+**入口身份头清洗**：`HeaderSanitizeGlobalFilter` 以最高优先级移除客户端传入的身份类请求头与内部凭证头（默认名单见上），仅由认证提供者签发可信版本，防止调用方伪造身份被下游误信。名单可通过 `ypbin.gateway.header-sanitize.headers` 调整。
+
+**访问日志（4.6.0）**：`AccessLogGlobalFilter` 默认开启（`ypbin.gateway.access-log.enabled=true`，`order` 默认 `LOWEST_PRECEDENCE - 100`），每个请求在链路终止时记录一行：ISO-8601 时间、HTTP method、脱敏后的 path、状态码、耗时 ms、`X-Request-Id`（缺失记 `-`）。2xx/3xx 记 INFO、4xx 记 WARN、5xx 或链路异常记 ERROR；不记录查询串，避免 token 等凭据落日志。需要自定义顺序时调整 `ypbin.gateway.access-log.order`（应排在鉴权/限流/黑名单之后）。
+
+**路径匹配与绕过防护（4.5.0）**：网关认证白名单、管理端点守卫、签名排除路径与黑名单匹配基于 `PathNormalizer` 统一归一化（解码、折叠点段、丢弃矩阵参数）；包含编码分隔符等不可信路径按 fail-closed 处理，`/api/%2E%2E/admin/secret`、`..%2F`、`//`、`;x=1` 等绕过形态不再命中白名单。
 
 **链路 ID 防日志注入**：`RequestIdGlobalFilter` 对客户端传入的 `X-Request-Id` 校验长度（≤128）与字符集，含 CRLF / 控制字符 / ANSI 转义或超长时一律丢弃并重新生成，避免伪造日志行。
 

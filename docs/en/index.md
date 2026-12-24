@@ -5,5 +5,5 @@ description: Reusable, system-level capabilities for Spring Boot — a modular s
 head:
   - - meta
     - name: keywords
-      content: ypbin, ypbin-starter, Spring Boot starter, Spring Boot 4.1, Java 21, Maven Central, ypbin-admin, admin backend, ypbin-admin-ui, Vue 3, microservices
+      content: ypbin, ypbin-starter, Spring Boot starter, Spring Boot 4.2, Java 21, Maven Central, ypbin-admin, admin backend, ypbin-admin-ui, Vue 3, microservices
 ---

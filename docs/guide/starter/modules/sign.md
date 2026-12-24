@@ -34,6 +34,8 @@ public R<Void> createOrder(@RequestBody OrderReq req) { ... }
 
 > `MD5` 算法（`SignAlgorithm.MD5`）已标记废弃，仅为兼容旧系统保留，新系统一律使用 `HMAC_SHA256`。
 
+> **GLOBAL 模式 path 匹配（4.5.0）**：`skip-path` 白名单基于归一化路径匹配（解码、折叠点段、剥离矩阵参数）；不可信路径按 fail-closed 处理，不命中白名单。
+
 **第三方对接方**用 `SignClient` 生成签名（算法需与服务端一致）：
 
 ```java
