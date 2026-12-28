@@ -35,7 +35,7 @@
     "pagefind": "1.6.0",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
-    "vue-tsc": "3.4.3",
-    "wrangler": "4.176.0"
+    "vue-tsc": "3.4.4",
+    "wrangler": "4.177.0"
   }
 }
